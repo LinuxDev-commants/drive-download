@@ -72,21 +72,47 @@ h1 span{color:#8df7e5;text-shadow:0 0 28px #4cf5d633}
 footer{border-color:#9cecff33}
 @media(max-width:650px){.tile{border-radius:13px}.tile-info{padding:12px 10px}.open-arrow{height:30px;padding:0 9px;font-size:9px}}
 
+
+/* Play Store-inspired: obvious app tile and one-tap CTA */
+.tile{display:block;cursor:pointer;padding:0 0 14px;text-align:left}
+.tile-art.app-art{height:145px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0e9f91,#1465a8 58%,#6b55bb)}
+.tile-art.app-art:after{background:linear-gradient(0deg,#06132155,transparent 70%)}
+.app-icon{width:82px;height:82px;border-radius:23px;display:grid;place-items:center;background:linear-gradient(145deg,#b9ff8a,#3eaa69 58%,#17634e);border:3px solid #ffffffbb;box-shadow:0 12px 30px #001b2c66;color:#f5ffe9;font-size:55px;font-weight:1000;text-shadow:3px 4px #286044;z-index:1}
+.tile-info{padding:15px 16px 10px}
+.tile-info strong{font-size:15px;color:#f4fbff}
+.tile-info small{font-size:11px;color:#b7d1e2}
+.tile-action{padding:0 14px}
+.quick-download{width:100%;min-height:46px;border:0;border-radius:999px;background:linear-gradient(100deg,#c7ff70,#7df4d7);color:#09251f;font-size:12px;font-weight:1000;letter-spacing:.04em;box-shadow:0 6px 22px #59e8bd33;display:flex;align-items:center;justify-content:center;gap:9px}
+.quick-download span{font-size:19px;line-height:1}
+.quick-download:active,.download:active{transform:scale(.98)}
+.detail-copy p{font-size:13px}
+.download{min-width:190px;min-height:52px;justify-content:center;font-size:12px}
+@media(max-width:650px){
+.tile-art.app-art{height:132px}
+.app-icon{width:72px;height:72px;font-size:48px;border-radius:20px}
+.tile-info{padding:13px 12px 9px}
+.tile-info strong{font-size:13px}
+.tile-info small{font-size:10px}
+.tile-action{padding:0 10px}
+.quick-download{min-height:44px;font-size:10px}
+}
+
 </style>
 </head>
 <body>
 <header><a class="brand" href="#"><span class="brand-icon" aria-hidden="true">⬇</span><span>DRIVER DOWNLOAD</span></a><label class="search"><span aria-hidden="true">🔍</span><input id="search" type="search" placeholder="Cari file..." autocomplete="off"></label></header>
 <main id="home">
-<section class="intro"><p class="eyebrow">WELCOME TO YOUR DOWNLOAD HUB</p><h1 id="title">DRIVER<br><span>DOWNLOAD.</span></h1><p class="sub">Pilih file. Buka detail. Lanjutkan unduhan.</p></section>
-<div class="section-head"><h2>LIBRARY</h2><span id="count">01 ITEM AVAILABLE</span></div>
+<section class="intro"><p class="eyebrow">WELCOME TO YOUR DOWNLOAD HUB</p><h1 id="title">DRIVER<br><span>DOWNLOAD.</span></h1><p class="sub">Cari aplikasi, lalu tekan tombol UNDUH. Gampang.</p></section>
+<div class="section-head"><h2>APLIKASI</h2><span id="count">1 FILE TERSEDIA</span></div>
 <section class="grid" id="catalog">
-<button class="tile" data-name="minecraft patch" id="minecraftTile">
-<div class="tile-art"><span class="tag">FEATURED · 001</span><img src="https://www.irisshaders.dev/images/screenshots/screen2.webp" alt="Preview dunia Minecraft" onerror="this.style.display='none'"></div>
-<div class="tile-info"><div><strong>Minecraft Patch</strong><small>Android · File download</small></div><span class="open-arrow">BUKA →</span></div>
-</button>
+<div class="tile" data-name="minecraft patch" id="minecraftTile" role="button" tabindex="0" aria-label="Detail Minecraft Patch">
+<div class="tile-art app-art"><span class="app-icon" aria-hidden="true">M</span><span class="tag">APLIKASI ANDROID</span></div>
+<div class="tile-info"><div><strong>Minecraft Patch</strong><small>File Android · Tekan untuk detail</small></div></div>
+<div class="tile-action"><button class="quick-download" id="quickDownload" type="button"><span aria-hidden="true">⬇</span> UNDUH SEKARANG</button></div>
+</div>
 <div class="empty" id="noResults" hidden>File tidak ditemukan.</div>
 </section>
-<div class="section-head" style="margin-top:34px"><h2>COMING SOON</h2><span>MORE FILES / LATER</span></div>
+<div class="section-head" style="margin-top:34px"><h2>SEGERA HADIR</h2><span>LAINNYA MENYUSUL</span></div>
 <section class="grid"><div class="error-card"><b>404</b><small>NOT FOUND</small></div><div class="error-card"><b>404</b><small>NOT FOUND</small></div><div class="error-card"><b>404</b><small>NOT FOUND</small></div></section>
 </main>
 <section class="detail-screen" id="detail" aria-hidden="true">
@@ -94,8 +120,8 @@ footer{border-color:#9cecff33}
 <div class="detail-main">
 <div class="detail-hero">
 <div class="minecraft-logo" aria-label="Logo Minecraft Patch"><div class="block-logo"></div></div>
-<div class="detail-copy"><p class="eyebrow">ANDROID FILE · FEATURED</p><h2>MINECRAFT<br><span style="color:var(--mint)">PATCH</span></h2><p>File Minecraft Patch. Tekan tombol unduh untuk membuka halaman file di Google Drive. Setelah itu, selesaikan unduhan dari halaman Drive.</p>
-<div class="download-row"><button class="download" id="download"><span class="spinner"></span><span class="download-label">UNDUH APK</span><span class="arrow">⬇</span></button><span class="status" id="status" aria-live="polite"></span></div></div>
+<div class="detail-copy"><p class="eyebrow">ANDROID FILE · FEATURED</p><h2>MINECRAFT<br><span style="color:var(--mint)">PATCH</span></h2><p>File Minecraft Patch. Tekan tombol hijau UNDUH SEKARANG. Halaman Google Drive akan terbuka; lalu tekan tombol Download di sana.</p>
+<div class="download-row"><button class="download" id="download"><span class="spinner"></span><span class="download-label">UNDUH SEKARANG</span><span class="arrow">⬇</span></button><span class="status" id="status" aria-live="polite"></span></div></div>
 </div>
 <div class="preview-head"><h3>IMAGE PREVIEW</h3><span>KETUK GAMBAR UNTUK MEMPERBESAR</span></div>
 <div class="previews">
@@ -113,10 +139,12 @@ footer{border-color:#9cecff33}
 const tile=document.getElementById('minecraftTile'),detail=document.getElementById('detail'),back=document.getElementById('back'),search=document.getElementById('search'),noResults=document.getElementById('noResults'),count=document.getElementById('count');
 function openDetail(){detail.classList.add('active');detail.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
 function closeDetail(){detail.classList.remove('active');detail.setAttribute('aria-hidden','true');document.body.style.overflow='';}
-tile.addEventListener('click',openDetail);back.addEventListener('click',closeDetail);
+tile.addEventListener('click',openDetail);tile.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail();}});back.addEventListener('click',closeDetail);
+const driveUrl='https://drive.google.com/file/d/1FkyTTyPg881rIC90db9f-4jxf2dVyTTR/view?usp=drivesdk';
+document.getElementById('quickDownload').addEventListener('click',e=>{e.stopPropagation();window.open(driveUrl,'_blank','noopener');});
 search.addEventListener('input',()=>{const match='minecraft patch'.includes(search.value.trim().toLowerCase());tile.classList.toggle('hidden',!match);noResults.hidden=match;count.textContent=match?'01 ITEM AVAILABLE':'00 ITEM AVAILABLE';});
 const download=document.getElementById('download'),status=document.getElementById('status');
-download.addEventListener('click',()=>{if(download.disabled)return;download.disabled=true;download.classList.add('loading');download.querySelector('.download-label').textContent='MEMBUKA...';status.textContent='Menyiapkan tautan unduhan';setTimeout(()=>{window.open('https://drive.google.com/file/d/1FkyTTyPg881rIC90db9f-4jxf2dVyTTR/view?usp=drivesdk','_blank','noopener');download.classList.remove('loading');download.querySelector('.download-label').textContent='LINK TERBUKA';status.textContent='APK siap diunduh — selesaikan di Google Drive.';download.disabled=false;},1100);});
+download.addEventListener('click',()=>{if(download.disabled)return;download.disabled=true;download.classList.add('loading');download.querySelector('.download-label').textContent='MEMBUKA...';status.textContent='Menyiapkan tautan unduhan';setTimeout(()=>{window.open(driveUrl,'_blank','noopener');download.classList.remove('loading');download.querySelector('.download-label').textContent='LINK TERBUKA';status.textContent='APK siap diunduh — selesaikan di Google Drive.';download.disabled=false;},1100);});
 const viewer=document.getElementById('viewer'),viewerImage=document.getElementById('viewerImage');
 document.querySelectorAll('.preview').forEach(p=>p.addEventListener('click',()=>{viewerImage.src=p.dataset.image;viewer.classList.add('show');}));
 function closeViewer(){viewer.classList.remove('show');viewerImage.removeAttribute('src');}
