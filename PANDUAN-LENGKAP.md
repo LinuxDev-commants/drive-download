@@ -1,58 +1,48 @@
-# Minecraft Patch — Panduan Lengkap
+# Minecraft Patch — Panduan pemasangan
 
-Website memakai HTML, CSS, dan JavaScript biasa tanpa framework frontend. Website statis dapat dipasang di GitHub Pages. Komentar memakai GitHub Discussions melalui Cloudflare Worker agar token GitHub tidak pernah dikirim ke browser.
+Website ini menggunakan HTML, CSS, dan JavaScript biasa. Tidak ada framework frontend. Semua file publik berada di root repository agar bisa disajikan oleh GitHub Pages.
 
-## Struktur
+## Isi website
 
-```
-index.html
-minecraft.html
-css/styles.css
-js/config.js
-js/main.js
-js/minecraft.js
-worker/src/index.js
-worker/wrangler.toml
-worker/package.json
-PANDUAN-LENGKAP.md
-```
+- `index.html`: halaman awal dan tombol **UNDUH MINECRAFT PATCH**.
+- `minecraft.html`: artwork, panel detail liquid-glass, tombol Google Drive, rating, dan komentar.
+- `css/styles.css`: tampilan responsif, animasi ringan, dan dukungan reduced-motion.
+- `js/config.js`: URL Google Drive dan URL backend publik.
+- `js/main.js`: interaksi halaman awal.
+- `js/minecraft.js`: dialog, redirect Drive, rating, dan komentar.
+- `worker/`: backend komentar Cloudflare Worker.
 
-## Tes alur website
+## Link Google Drive
 
-1. Buka `index.html` atau sajikan folder melalui server lokal.
-2. Tekan **UNDUH MINECRAFT PATCH** untuk membuka halaman katalog.
-3. Tekan gambar atau **LIHAT DETAIL** untuk membuka panel informasi.
-4. Tekan **UNDUH MINECRAFT**. Link Google Drive dibuka di tab baru; panel detail mengecil dan area rating/komentar ditampilkan.
-5. Pilih rating, tulis komentar, lalu kirim setelah backend diaktifkan.
+Website memakai link berbagi yang diberikan:
+https://drive.google.com/file/d/1FkyTTyPg881rIC90db9f-4jxf2dVyTTR/view?usp=drivesdk
 
-Website tidak dapat membaca apakah file Google Drive sudah selesai diunduh. Ia hanya mengetahui bahwa tautan telah dibuka.
-
-## Google Drive
-
-Link yang disediakan telah dimasukkan ke `js/config.js`. File ID: `1FkyTTyPg881rIC90db9f-4jxf2dVyTTR`. Pastikan izin berbagi file Google Drive mengizinkan pengunjung membuka file.
+Pastikan pengaturan berbagi file Drive mengizinkan pengunjung yang dituju untuk membukanya. Website hanya dapat membuka link; website tidak dapat memastikan unduhan selesai.
 
 ## Aktifkan GitHub Pages
 
-1. Pastikan seluruh isi proyek berada di root repository `LinuxDev-commants/drive-download`.
-2. Buka repository → **Settings** → **Pages**.
-3. Pilih **Deploy from a branch**, branch `main`, folder `/(root)`, lalu simpan.
-4. Tunggu deployment selesai. URL proyek biasanya `https://linuxdev-commants.github.io/drive-download/`.
+1. Buka repository `LinuxDev-commants/drive-download`.
+2. Masuk ke **Settings → Pages**.
+3. Pilih **Deploy from a branch**.
+4. Pilih branch `main`, folder `/(root)`, lalu simpan.
+5. Tunggu GitHub menyelesaikan deployment. URL Pages untuk repository ini seharusnya:
+   https://linuxdev-commants.github.io/drive-download/
 
-## Aktifkan GitHub Discussions
+Jika memakai URL Pages lain atau domain sendiri, gunakan origin domain tersebut pada konfigurasi Worker (hanya origin, tanpa path).
 
-1. Repository → **Settings** → **General** → **Features** → aktifkan **Discussions**.
-2. Buka tab **Discussions**, buat satu diskusi misalnya `Komentar Pengguna — Minecraft Patch`.
-3. Catat nomor diskusi dari URL, misalnya `/discussions/1`.
+## Aktifkan komentar online
 
-## Token GitHub untuk Worker
+Komentar tidak akan aktif hanya dengan mengunggah file website. Backend Cloudflare dan GitHub Discussions perlu dikonfigurasi terlebih dahulu.
 
-1. Buat fine-grained personal access token yang dibatasi ke repository ini.
-2. Berikan izin yang dibutuhkan untuk membaca dan menulis Discussions.
-3. Jangan pernah memasukkan token ke file frontend, mengirimnya ke chat, atau menyimpannya di repository.
+### 1. Buat GitHub Discussion
 
-## Deploy Cloudflare Worker
+1. Di repository, buka **Settings → General → Features** dan aktifkan **Discussions**.
+2. Buka tab **Discussions** dan buat satu diskusi untuk menampung komentar.
+3. Catat nomor diskusinya dari URL diskusi, misalnya bagian `/discussions/3` berarti nomor `3`.
 
-Di terminal pada folder `worker`:
+### 2. Siapkan Cloudflare Worker
+
+Dari folder `worker` pada komputer atau lingkungan yang memiliki Node.js:
 
 ```bash
 npm install
@@ -61,20 +51,30 @@ npx wrangler secret put GITHUB_TOKEN
 npx wrangler deploy
 ```
 
-Saat perintah secret meminta nilai token, tempel token secara langsung pada prompt rahasia. Jangan masukkan token ke `wrangler.toml`.
+Masukkan token saat prompt rahasia Wrangler muncul. Jangan menaruh token di HTML, JavaScript, file konfigurasi publik, atau chat.
 
-Konfigurasi `worker/wrangler.toml` telah diisi dengan repository:
-- `GITHUB_OWNER = "LinuxDev-commants"`
-- `GITHUB_REPO = "drive-download"`
-- `GITHUB_DISCUSSION_NUMBER = "1"` — ubah bila nomor diskusi yang dibuat berbeda.
-- `ALLOWED_ORIGIN = "https://linuxdev-commants.github.io"`
+Sebelum deploy, edit `worker/wrangler.toml`:
+- `GITHUB_DISCUSSION_NUMBER`: ganti nilai kosong dengan nomor Discussion yang benar.
+- `ALLOWED_ORIGIN`: gunakan origin GitHub Pages, yaitu `https://linuxdev-commants.github.io` untuk alamat Pages di atas. Jangan tambahkan `/drive-download/`.
 
-Setelah deploy, salin URL Worker dan isi `commentsApiBaseUrl` di `js/config.js` (tanpa garis miring terakhir), lalu commit file itu. Komentar online baru aktif setelah langkah ini selesai.
+Token harus memiliki akses yang diperlukan untuk membaca repository Discussions dan membuat komentar. Jika GitHub menolak permintaan GraphQL, periksa jenis token dan izin Discussions pada akun/repository.
 
-## Batasan dan keamanan
+### 3. Sambungkan frontend
 
-- Komentar ditulis oleh akun GitHub yang tokennya dipakai Worker; situs ini belum memiliki login pengunjung.
-- Endpoint publik dapat menerima spam. Untuk penggunaan publik yang ramai, tambahkan rate limit/CAPTCHA.
-- Token tidak boleh ada di HTML, CSS, atau JavaScript publik.
-- Rating dikirim bersama komentar ke Discussion; rating belum dihitung menjadi statistik rata-rata.
-- Website tidak mengklaim unduhan berhasil, hanya tautannya dibuka.
+Setelah deploy, salin alamat Worker, misalnya `https://nama-worker.nama-akun.workers.dev`. Buka `js/config.js` dan isi `commentsApiBaseUrl` dengan alamat tersebut tanpa garis miring terakhir. Commit perubahan.
+
+### 4. Uji
+
+- Buka halaman `minecraft.html`.
+- Buka detail dan klik tombol Google Drive.
+- Pastikan tab Drive terbuka.
+- Area rating dan komentar akan muncul setelah tombol diklik.
+- Kirim komentar uji, lalu refresh daftar komentar.
+- Pastikan komentar yang sama terlihat di GitHub Discussions.
+
+## Batasan yang perlu diketahui
+
+- Saat `commentsApiBaseUrl` masih kosong, komentar online sengaja dinonaktifkan. Rating belum disimpan ke server.
+- Komentar yang dikirim tampil atas nama akun GitHub yang dipakai token Worker; website ini belum menyediakan akun/login pengunjung.
+- Backend membatasi ukuran dan panjang komentar, memeriksa origin, dan tidak pernah mengirim token ke browser. Untuk situs publik yang ramai, tambahkan rate limiting atau CAPTCHA di Cloudflare.
+- Tampilan “link dibuka” hanya menandakan tombol telah ditekan. Browser/Google Drive yang menangani unduhan; website tidak menerima status selesai/gagal dari Drive.
