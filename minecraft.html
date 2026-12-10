@@ -34,6 +34,11 @@ dialog::backdrop{background:#020610d9;backdrop-filter:blur(8px)}.modal{position:
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.06)}}
 @media(max-width:650px){header{height:64px;padding:0 17px}nav{gap:14px}nav a{font-size:8px}.hero{min-height:calc(100svh - 119px);padding:55px 23px 90px}.art{object-position:58% center}.shade{background:linear-gradient(90deg,#040913c9,#04091345),linear-gradient(0deg,#070b16 0%,#070b168a 55%,transparent)}h1{font-size:clamp(54px,14vw,82px)}.desc{font-size:13px}.side{right:13px;top:25%}.bottom{left:23px;right:23px;bottom:18px;font-size:7px}.about{grid-template-columns:1fr;gap:18px;padding:45px 24px 52px}.about h2{font-size:39px}footer{height:55px;padding:0 18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* Prevent accidental blue selection/tap highlight; keep no selectable page text */
+html,body,body *{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+img,svg{-webkit-user-drag:none;user-select:none}
+button,a,[role="button"]{-webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -45,11 +50,11 @@ dialog::backdrop{background:#020610d9;backdrop-filter:blur(8px)}.modal{position:
 <div class="content"><div class="kicker"><i class="dot"></i> FEATURED EXPERIENCE · ANDROID</div>
 <h1>MINECRAFT<br><span>PATCH</span></h1>
 <p class="desc">Explore a different world.</p>
-<div class="actions"><a class="download" id="downloadButton" href="https://drive.google.com/file/d/1FkyTTyPg881rIC90db9f-4jxf2dVyTTR/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span>UNDUH SEKARANG</span><b>↗</b></a><button class="detail" id="openDetails" type="button">LIHAT DETAIL <span>＋</span></button></div>
+<div class="actions"><a class="download" id="downloadButton" href="https://drive.google.com/file/d/1FkyTTyPg881rIC90db9f-4jxf2dVyTTR/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span>BUKA FILE DI DRIVE</span><b>↗</b></a><button class="detail" id="openDetails" type="button">LIHAT DETAIL <span>＋</span></button></div>
 </div>
 <div class="side">MINECRAFT PATCH / 001</div><div class="bottom"><span>01 — FEATURED</span><span>SCROLL TO EXPLORE ↓</span></div>
 </section>
-<section class="about" id="about"><small>01 / THE DOWNLOAD</small><div><h2>One world.<br><span>New possibilities.</span></h2><p>File Minecraft Patch tersedia melalui Google Drive. Tekan tombol unduh untuk membuka file.</p></div></section>
+<section class="about" id="about"><small>01 / THE DOWNLOAD</small><div><h2>One world.<br><span>New possibilities.</span></h2><p>File Minecraft Patch tersedia melalui Google Drive. Tombol hanya membuka halaman Drive; tidak memasang APK otomatis. Tekan Download di Drive dan lakukan pemasangan secara manual jika diinginkan.</p></div></section>
 </main>
 <dialog id="detailsDialog"><div class="modal"><button class="close" id="closeDetails" aria-label="Tutup">×</button><div class="kicker"><i class="dot"></i> FILE INFORMATION</div><h2>MINECRAFT <span>PATCH</span></h2><p>Platform: Android<br>File host: Google Drive</p><a class="download" href="https://drive.google.com/file/d/1FkyTTyPg881rIC90db9f-4jxf2dVyTTR/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span>UNDUH SEKARANG</span><b>↗</b></a></div></dialog>
 <footer><span>MP / MINECRAFT PATCH</span><span>© 2026</span></footer>
