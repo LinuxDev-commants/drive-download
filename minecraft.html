@@ -31,18 +31,28 @@ dialog{width:min(420px,calc(100% - 30px));padding:0;border:1px solid #9bdde65c;b
 dialog::backdrop{background:#020610d9;backdrop-filter:blur(8px)}.modal{position:relative;padding:32px 26px;background:linear-gradient(145deg,#192c42,#09111e)}
 .close{position:absolute;right:14px;top:12px;width:32px;height:32px;border:1px solid #ffffff30;background:#ffffff0a;color:#fff;font-size:22px;cursor:pointer}
 .modal h2{font-size:36px;letter-spacing:-.06em;margin:22px 0 12px}.modal h2 span{color:#9be7ec}.modal p{color:#aab9cb;font-size:12px;line-height:1.8}.modal .download{width:100%;margin-top:22px}
+.reviews{padding:58px clamp(20px,9vw,130px) 70px;border-top:1px solid #ffffff18;background:radial-gradient(ellipse at 10% 0%,#15304480,transparent 55%),#080e19}
+.review-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}.review-head small{color:#8ba1bb;font-size:9px;letter-spacing:.2em}.review-head h2{font-size:clamp(30px,5vw,48px);letter-spacing:-.06em;margin:10px 0 0}.review-head h2 span{color:#9be7ec}
+.review-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);gap:22px;align-items:start}
+.review-panel,.review-form{border:1px solid #b6e7f01c;background:#ffffff08;padding:22px;border-radius:14px;backdrop-filter:blur(12px)}
+.rating-summary{display:flex;align-items:center;gap:13px;margin-bottom:18px}.rating-number{font-size:42px;font-weight:900;letter-spacing:-.06em}.stars{color:#ffd66e;letter-spacing:3px;font-size:20px}.muted{color:#8fa0b6;font-size:11px}
+.review-list{display:grid;gap:12px}.review-item{padding:15px 0;border-top:1px solid #ffffff14}.review-item:first-child{border-top:0}.review-meta{display:flex;justify-content:space-between;gap:12px;align-items:center}.review-name{font-size:12px;font-weight:800}.review-date{font-size:10px;color:#7f91a8}.review-text{font-size:12px;line-height:1.7;color:#c2cede;margin:9px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.empty{padding:22px 0;color:#8fa0b6;font-size:12px}
+.review-form h3{margin:0 0 6px;font-size:20px}.review-form label{display:block;margin:17px 0 8px;font-size:11px;color:#b8c8d9;font-weight:700}
+.star-picker{display:flex;gap:6px}.star-picker button{border:0;background:none;color:#526174;font-size:30px;padding:0 2px;cursor:pointer}.star-picker button.active{color:#ffd66e}
+.review-form input,.review-form textarea{width:100%;border:1px solid #b6e7f02b;background:#07101d;color:#fff;border-radius:9px;padding:12px;font:inherit;font-size:12px;outline:none}.review-form textarea{min-height:95px;resize:vertical}.review-form input:focus,.review-form textarea:focus{border-color:#91e4ee}
+.send-review{width:100%;border:0;border-radius:9px;margin-top:16px;padding:14px;background:linear-gradient(105deg,#bce7ff,#83e5db 65%,#c9eea0);color:#07121d;font-weight:900;font-size:11px;letter-spacing:.1em;cursor:pointer}.send-review:disabled{opacity:.55;cursor:wait}.review-status{font-size:11px;line-height:1.6;color:#9be7ec;min-height:18px;margin:10px 0 0}.review-note{font-size:10px;color:#74869d;line-height:1.6;margin:12px 0 0}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.06)}}
-@media(max-width:650px){header{height:64px;padding:0 17px}nav{gap:14px}nav a{font-size:8px}.hero{min-height:calc(100svh - 119px);padding:55px 23px 90px}.art{object-position:58% center}.shade{background:linear-gradient(90deg,#040913c9,#04091345),linear-gradient(0deg,#070b16 0%,#070b168a 55%,transparent)}h1{font-size:clamp(54px,14vw,82px)}.desc{font-size:13px}.side{right:13px;top:25%}.bottom{left:23px;right:23px;bottom:18px;font-size:7px}.about{grid-template-columns:1fr;gap:18px;padding:45px 24px 52px}.about h2{font-size:39px}footer{height:55px;padding:0 18px}}
+@media(max-width:650px){header{height:64px;padding:0 17px}nav{gap:14px}nav a{font-size:8px}.hero{min-height:calc(100svh - 119px);padding:55px 23px 90px}.art{object-position:58% center}.shade{background:linear-gradient(90deg,#040913c9,#04091345),linear-gradient(0deg,#070b16 0%,#070b168a 55%,transparent)}h1{font-size:clamp(54px,14vw,82px)}.desc{font-size:13px}.side{right:13px;top:25%}.bottom{left:23px;right:23px;bottom:18px;font-size:7px}.about{grid-template-columns:1fr;gap:18px;padding:45px 24px 52px}.about h2{font-size:39px}footer{height:55px;padding:0 18px}.review-grid{grid-template-columns:1fr}.reviews{padding:45px 20px 55px}.review-panel,.review-form{padding:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
-
-/* Prevent accidental blue selection/tap highlight; keep no selectable page text */
+/* Prevent accidental selection/tap highlight */
 html,body,body *{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 img,svg{-webkit-user-drag:none;user-select:none}
 button,a,[role="button"]{-webkit-touch-callout:none}
+.review-form input,.review-form textarea{-webkit-user-select:text;user-select:text}
 </style>
 </head>
 <body>
-<header><a class="logo" href="minecraft.html"><span class="mark">MP</span><span>MINECRAFT PATCH</span></a><nav><a href="#about">ABOUT</a><a href="index.html">HOME ↗</a></nav></header>
+<header><a class="logo" href="minecraft.html"><span class="mark">MP</span><span>MINECRAFT PATCH</span></a><nav><a href="#reviews">ULASAN</a><a href="#about">ABOUT</a><a href="index.html">HOME ↗</a></nav></header>
 <main>
 <section class="hero">
 <img class="art" src="https://www.irisshaders.dev/images/screenshots/screen2.webp" alt="Pemandangan Minecraft dengan shader">
@@ -55,10 +65,101 @@ button,a,[role="button"]{-webkit-touch-callout:none}
 <div class="side">MINECRAFT PATCH / 001</div><div class="bottom"><span>01 — FEATURED</span><span>SCROLL TO EXPLORE ↓</span></div>
 </section>
 <section class="about" id="about"><small>01 / THE DOWNLOAD</small><div><h2>One world.<br><span>New possibilities.</span></h2><p>File Minecraft Patch tersedia melalui Google Drive. Tombol hanya membuka halaman Drive; tidak memasang APK otomatis. Tekan Download di Drive dan lakukan pemasangan secara manual jika diinginkan.</p></div></section>
+<section class="reviews" id="reviews">
+  <div class="review-head"><div><small>02 / PLAYER FEEDBACK</small><h2>KOMENTAR <span>&amp; RATING</span></h2></div><div class="muted">Bagikan pengalamanmu tentang file ini.</div></div>
+  <div class="review-grid">
+    <div class="review-panel">
+      <div class="rating-summary"><div class="rating-number" id="averageRating">—</div><div><div class="stars" id="averageStars">☆☆☆☆☆</div><div class="muted" id="reviewCount">Memuat ulasan…</div></div></div>
+      <div class="review-list" id="reviewList"><div class="empty">Memuat komentar…</div></div>
+    </div>
+    <form class="review-form" id="reviewForm">
+      <h3><span aria-hidden="true">✎</span> Tulis ulasan</h3><div class="muted">Rating dan komentar akan tampil di halaman ini.</div>
+      <label>Rating bintang</label><div class="star-picker" id="starPicker" role="group" aria-label="Pilih rating"><button type="button" data-rating="1" aria-label="1 bintang">★</button><button type="button" data-rating="2" aria-label="2 bintang">★</button><button type="button" data-rating="3" aria-label="3 bintang">★</button><button type="button" data-rating="4" aria-label="4 bintang">★</button><button type="button" data-rating="5" aria-label="5 bintang">★</button></div>
+      <label for="reviewName">Nama tampilan</label><input id="reviewName" maxlength="32" placeholder="Contoh: Player123" required>
+      <label for="reviewText">Komentar</label><textarea id="reviewText" maxlength="500" placeholder="Tulis pengalamanmu…" required></textarea>
+      <button class="send-review" id="sendReview" type="submit">KIRIM ULASAN ↗</button>
+      <p class="review-status" id="reviewStatus" role="status"></p>
+      <p class="review-note">Jangan masukkan informasi pribadi. Komentar yang dikirim dapat dibaca pengunjung lain.</p>
+    </form>
+  </div>
+</section>
 </main>
 <dialog id="detailsDialog"><div class="modal"><button class="close" id="closeDetails" aria-label="Tutup">×</button><div class="kicker"><i class="dot"></i> FILE INFORMATION</div><h2>MINECRAFT <span>PATCH</span></h2><p>Platform: Android<br>File host: Google Drive</p><a class="download" href="https://drive.google.com/file/d/1FkyTTyPg881rIC90db9f-4jxf2dVyTTR/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span>UNDUH SEKARANG</span><b>↗</b></a></div></dialog>
 <footer><span>MP / MINECRAFT PATCH</span><span>© 2026</span></footer>
 <script>
 (()=>{const d=document.getElementById("detailsDialog"),o=document.getElementById("openDetails"),c=document.getElementById("closeDetails");o.addEventListener("click",()=>d.showModal());c.addEventListener("click",()=>d.close());d.addEventListener("click",e=>{if(e.target===d)d.close()})})();
+</script>
+<script type="module">
+/*
+  AKTIFKAN PENYIMPANAN PERMANEN:
+  1. Buat project Firebase dan aktifkan Cloud Firestore.
+  2. Buat Web App, lalu tempel konfigurasi Firebase di bawah.
+  3. Atur Firestore Rules sesuai panduan yang diberikan di chat.
+  Tanpa konfigurasi ini, form sengaja tidak berpura-pura menyimpan ulasan.
+*/
+const firebaseConfig = {
+  apiKey: "ISI_API_KEY",
+  authDomain: "ISI_PROJECT_ID.firebaseapp.com",
+  projectId: "ISI_PROJECT_ID",
+  appId: "ISI_APP_ID"
+};
+const statusEl=document.getElementById("reviewStatus");
+const form=document.getElementById("reviewForm");
+const send=document.getElementById("sendReview");
+const list=document.getElementById("reviewList");
+const ratingButtons=[...document.querySelectorAll("#starPicker button")];
+let selectedRating=0,db=null,addDocFn=null,collectionFn=null,getDocsFn=null,queryFn=null,orderByFn=null,serverTimestampFn=null;
+function setRating(value){selectedRating=value;ratingButtons.forEach(b=>{const active=Number(b.dataset.rating)<=value;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(Number(b.dataset.rating)===value))})}
+ratingButtons.forEach(b=>b.addEventListener("click",()=>setRating(Number(b.dataset.rating))));
+function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function drawReviews(items){
+ list.replaceChildren();
+ if(!items.length){list.innerHTML='<div class="empty">Belum ada ulasan. Jadilah yang pertama!</div>';return}
+ for(const item of items){
+  const article=document.createElement("article");article.className="review-item";
+  const date=item.createdAt?.toDate?item.createdAt.toDate().toLocaleDateString("id-ID"):"Baru saja";
+  article.innerHTML='<div class="review-meta"><span class="review-name">'+safeText(item.name)+'</span><span class="review-date">'+date+'</span></div><div class="stars" aria-label="'+Number(item.rating)+' dari 5 bintang">'+("★".repeat(Math.max(0,Math.min(5,Number(item.rating)||0))))+("☆".repeat(5-Math.max(0,Math.min(5,Number(item.rating)||0))))+'</div><p class="review-text">'+safeText(item.text)+'</p>';
+  list.append(article);
+ }
+ const avg=items.reduce((sum,x)=>sum+Number(x.rating||0),0)/items.length;
+ document.getElementById("averageRating").textContent=avg.toFixed(1);
+ document.getElementById("averageStars").textContent="★".repeat(Math.round(avg))+"☆".repeat(5-Math.round(avg));
+ document.getElementById("reviewCount").textContent=items.length+" ulasan";
+}
+async function initFirebase(){
+ if(firebaseConfig.apiKey==="ISI_API_KEY"||firebaseConfig.projectId==="ISI_PROJECT_ID"){
+  statusEl.textContent="Form sudah dibuat. Hubungkan Firebase untuk mengaktifkan kirim dan penyimpanan permanen.";
+  list.innerHTML='<div class="empty">Database belum dihubungkan. Tampilan komentar siap; ulasan akan muncul setelah Firebase aktif.</div>';
+  document.getElementById("reviewCount").textContent="Menunggu database";
+  return;
+ }
+ try{
+  const [appMod,fireMod]=await Promise.all([import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")]);
+  const app=appMod.initializeApp(firebaseConfig);db=fireMod.getFirestore(app);
+  ({addDoc:addDocFn,collection:collectionFn,getDocs:getDocsFn,query:queryFn,orderBy:orderByFn,serverTimestamp:serverTimestampFn}=fireMod);
+  await loadReviews();statusEl.textContent="Database terhubung. Ulasan dapat dikirim.";
+ }catch(err){console.error(err);statusEl.textContent="Gagal menghubungkan database. Periksa konfigurasi Firebase.";list.innerHTML='<div class="empty">Ulasan belum dapat dimuat.</div>'}
+}
+async function loadReviews(){
+ const q=queryFn(collectionFn(db,"minecraft_patch_reviews"),orderByFn("createdAt","desc"));
+ const snap=await getDocsFn(q);const items=snap.docs.map(d=>d.data());
+ drawReviews(items);
+}
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!db){statusEl.textContent="Firebase belum dikonfigurasi. Komentar belum dikirim atau disimpan.";return}
+ const name=document.getElementById("reviewName").value.trim();
+ const text=document.getElementById("reviewText").value.trim();
+ if(!selectedRating){statusEl.textContent="Pilih rating bintang terlebih dahulu.";return}
+ if(name.length<2||text.length<3){statusEl.textContent="Nama dan komentar terlalu singkat.";return}
+ send.disabled=true;send.textContent="MENGIRIM…";statusEl.textContent="";
+ try{
+  await addDocFn(collectionFn(db,"minecraft_patch_reviews"),{name,text,rating:selectedRating,createdAt:serverTimestampFn()});
+  form.reset();setRating(0);statusEl.textContent="Ulasan berhasil disimpan.";
+  await loadReviews();
+ }catch(err){console.error(err);statusEl.textContent="Gagal mengirim. Periksa koneksi dan aturan Firestore."}
+ finally{send.disabled=false;send.textContent="KIRIM ULASAN ↗"}
+});
+initFirebase();
 </script>
 </body></html>
