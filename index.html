@@ -1,52 +1,98 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d16">
-  <meta name="description" content="Minecraft Patch — pusat unduhan Minecraft Patch dengan tampilan ringan dan modern.">
-  <title>Minecraft Patch — Download Center</title>
-  <link rel="stylesheet" href="css/styles.css">
-  <script src="js/config.js" defer></script>
-  <script src="js/main.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b12">
+<title>Driver Download — Minecraft Patch</title>
+<style>
+:root{color-scheme:dark;--bg:#080b12;--panel:#111824;--line:#ffffff18;--muted:#8d9aab;--mint:#b8f5d5;--lime:#c6f36b;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 8%,#233b3144,transparent 32%),var(--bg);color:#f4f7f5}button,input{font:inherit}button{cursor:pointer}
+header{height:76px;padding:0 clamp(18px,5vw,72px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#080b12eF;backdrop-filter:blur(18px);z-index:10;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-size:10px;font-weight:900;letter-spacing:.17em;white-space:nowrap}.brand-icon{width:31px;height:31px;border:1px solid #b8f5d588;border-radius:8px;display:grid;place-items:center;color:var(--mint);font-size:13px}
+.search{width:min(340px,42vw);height:38px;border:1px solid #ffffff20;border-radius:8px;background:#ffffff08;display:flex;align-items:center;gap:10px;padding:0 12px;color:#8794a4}.search input{width:100%;border:0;outline:0;background:transparent;color:#fff;font-size:12px}.search input::placeholder{color:#778394}.search:focus-within{border-color:#b8f5d588;box-shadow:0 0 0 3px #b8f5d510}
+main{max-width:1120px;margin:auto;padding:50px clamp(18px,5vw,60px) 70px}
+.intro{min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;animation:fadeUp .75s both}
+.eyebrow{font-size:9px;letter-spacing:.25em;color:var(--mint);font-weight:800}.eyebrow:before{content:"";display:inline-block;width:6px;height:6px;background:var(--lime);border-radius:50%;margin:0 10px 1px 0;box-shadow:0 0 14px var(--lime)}
+h1{font-size:clamp(44px,8vw,82px);line-height:.9;letter-spacing:-.075em;margin:15px 0 12px;font-weight:950}h1 span{color:var(--mint)}.sub{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:26px 0 16px}.section-head h2{font-size:13px;letter-spacing:.16em;margin:0}.section-head span{font-size:9px;color:#718092;letter-spacing:.15em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{min-width:0;border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,#17222a,#101722);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;cursor:pointer;text-align:left;color:inherit;padding:0}
+.tile:hover{transform:translateY(-5px);border-color:#b8f5d577;box-shadow:0 18px 50px #0006}.tile-art{height:158px;position:relative;overflow:hidden;background:linear-gradient(135deg,#263f35,#111c24 60%,#29372d)}.tile-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.tile:hover .tile-art img{transform:scale(1.06)}
+.tile-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080d13aa,transparent 70%)}.tag{position:absolute;z-index:1;left:13px;top:13px;background:#08110edb;border:1px solid #b8f5d555;border-radius:4px;padding:6px 8px;color:var(--mint);font-size:8px;letter-spacing:.15em;font-weight:800}
+.tile-info{padding:14px 15px 16px;display:flex;align-items:center;justify-content:space-between}.tile-info strong{font-size:12px;letter-spacing:.02em}.tile-info small{display:block;color:var(--muted);font-size:9px;margin-top:5px}.open-arrow{width:29px;height:29px;border:1px solid #ffffff25;border-radius:7px;display:grid;place-items:center;color:var(--mint)}
+.empty{padding:30px;border:1px dashed #ffffff2c;border-radius:8px;color:#8290a1;font-size:12px;text-align:center;grid-column:1/-1}
+.hidden{display:none!important}
+.detail-screen{position:fixed;inset:0;z-index:30;background:radial-gradient(ellipse at 50% 10%,#25423455,transparent 40%),#080b12;overflow:auto;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .35s,transform .35s,visibility .35s}
+.detail-screen.active{opacity:1;visibility:visible;transform:translateY(0)}
+.detail-top{height:70px;padding:0 clamp(18px,5vw,70px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.back{border:1px solid #ffffff25;background:#ffffff08;color:#eaf2ed;border-radius:7px;padding:10px 13px;font-size:9px;letter-spacing:.13em}.detail-main{max-width:900px;margin:0 auto;padding:55px 22px 80px}
+.detail-hero{display:grid;grid-template-columns:230px 1fr;gap:38px;align-items:center}
+.minecraft-logo{aspect-ratio:1;border-radius:14px;border:1px solid #b8f5d555;background:linear-gradient(145deg,#243c31,#0d1718);display:grid;place-items:center;box-shadow:0 25px 70px #0008;overflow:hidden;position:relative}
+.minecraft-logo:before{content:"";position:absolute;inset:12px;border:1px solid #ffffff17;border-radius:9px}
+.block-logo{width:116px;height:116px;position:relative;transform:rotate(-7deg);filter:drop-shadow(0 14px 12px #0009)}
+.block-logo:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#9be27d 0 25%,#4c8d4b 25% 52%,#285638 52%);clip-path:polygon(25% 0,100% 0,100% 75%,75% 100%,0 100%,0 25%)}
+.block-logo:after{content:"M";position:absolute;inset:0;display:grid;place-items:center;color:#e7f3d8;font-size:78px;font-weight:1000;text-shadow:5px 6px #24432d;letter-spacing:-.12em}
+.detail-copy .eyebrow{margin:0}.detail-copy h2{font-size:clamp(38px,7vw,66px);letter-spacing:-.07em;line-height:.92;margin:17px 0}.detail-copy p{font-size:12px;line-height:1.8;color:#9caaba;max-width:470px}
+.download-row{display:flex;align-items:center;gap:13px;margin-top:25px;flex-wrap:wrap}
+.download{height:48px;padding:0 19px;border:0;border-radius:7px;background:var(--mint);color:#07130e;font-weight:950;font-size:10px;letter-spacing:.14em;display:flex;align-items:center;gap:15px}.download:disabled{opacity:.65;cursor:wait}
+.spinner{width:15px;height:15px;border:2px solid #0b2418;border-top-color:transparent;border-radius:50%;display:none;animation:spin .7s linear infinite}.download.loading .spinner{display:inline-block}.download.loading .arrow{display:none}
+.status{font-size:11px;color:var(--mint);min-height:18px}
+.preview-head{margin:60px 0 14px;display:flex;justify-content:space-between;align-items:center}.preview-head h3{font-size:11px;letter-spacing:.18em}.preview-head span{font-size:9px;color:#7f8d9d}
+.previews{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.preview{border:1px solid #ffffff20;border-radius:8px;overflow:hidden;background:#111923;cursor:zoom-in;padding:0;color:#fff;text-align:left}.preview img{width:100%;height:120px;object-fit:cover;display:block;background:linear-gradient(135deg,#263e31,#111a24)}.preview span{display:block;padding:10px;font-size:9px;color:#aab7c5}
+.not-found{margin-top:42px}.not-found h3{font-size:10px;letter-spacing:.18em;color:#8594a4}.error-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.error-card{height:90px;border:1px solid #ffffff17;border-radius:8px;background:#0d131c;display:flex;align-items:center;justify-content:center;gap:10px;color:#596575}.error-card b{font-size:25px;letter-spacing:-.08em;color:#9aa5b3}.error-card small{font-size:8px;letter-spacing:.15em}
+.viewer{position:fixed;inset:0;z-index:50;background:#03060deF;display:none;align-items:center;justify-content:center;padding:20px}.viewer.show{display:flex}.viewer img{max-width:min(100%,1000px);max-height:82vh;object-fit:contain;border-radius:8px}.viewer button{position:absolute;right:20px;top:20px;border:1px solid #ffffff44;background:#121a25;color:#fff;border-radius:7px;padding:10px 14px}
+footer{border-top:1px solid var(--line);padding:24px clamp(18px,5vw,60px);display:flex;justify-content:space-between;color:#748193;font-size:8px;letter-spacing:.15em}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}@keyframes titlePulse{0%{opacity:0;transform:translateY(15px);letter-spacing:.12em}100%{opacity:1;transform:translateY(0);letter-spacing:-.075em}}
+@media(max-width:650px){header{height:66px;padding:0 14px}.brand{font-size:8px;letter-spacing:.12em}.brand-icon{width:29px;height:29px}.search{width:min(48vw,220px);height:35px}.search input{font-size:10px}main{padding:30px 16px 55px}.intro{min-height:210px}h1{font-size:clamp(43px,13vw,67px)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile-art{height:118px}.tile-info{padding:11px}.tile-info strong{font-size:10px}.detail-main{padding:35px 17px 60px}.detail-hero{grid-template-columns:105px 1fr;gap:18px}.block-logo{transform:scale(.65) rotate(-7deg)}.minecraft-logo{border-radius:10px}.detail-copy h2{font-size:36px}.detail-copy p{font-size:10px}.download{height:43px;padding:0 13px;font-size:9px}.download-row{gap:9px}.previews{gap:8px}.preview img{height:88px}.preview span{font-size:8px;padding:8px}.error-card{height:75px;gap:5px}.error-card b{font-size:21px}.error-card small{font-size:7px}.section-head{margin-top:20px}footer{font-size:7px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body class="home-page">
-  <div class="ambient ambient-one" aria-hidden="true"></div>
-  <div class="ambient ambient-two" aria-hidden="true"></div>
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Minecraft Patch beranda">
-      <span class="brand-mark" aria-hidden="true">MP</span>
-      <span>MINECRAFT PATCH<span class="brand-light">DOWNLOAD</span></span>
-    </a>
-    <a class="header-link" href="minecraft.html">Katalog <span aria-hidden="true">↗</span></a>
-  </header>
-  <main class="home-main">
-    <section class="hero-copy" aria-labelledby="hero-title">
-      <p class="eyebrow intro-item"><span class="status-dot"></span> DOWNLOAD CENTER</p>
-      <h1 id="hero-title" class="intro-item">Your next<br><span class="gradient-text">Minecraft</span><br>experience.</h1>
-      <p class="hero-description intro-item">Temukan file pilihan, baca detailnya, lalu unduh dengan proses yang jelas dan sederhana.</p>
-      <div class="hero-actions intro-item">
-        <a class="button button-primary button-large" href="minecraft.html"><span>UNDUH MINECRAFT PATCH</span><span class="button-arrow" aria-hidden="true">↗</span></a>
-        <span class="micro-note">Satu halaman. Satu tujuan. Tanpa ribet.</span>
-      </div>
-    </section>
-    <aside class="hero-side" aria-label="Preview halaman unduhan">
-      <div class="orbit orbit-a" aria-hidden="true"></div><div class="orbit orbit-b" aria-hidden="true"></div>
-      <div class="mini-window">
-        <div class="mini-window-top"><span></span><span></span><span></span><small>MINECRAFT PATCH / FILE 001</small></div>
-        <div class="mini-window-body">
-          <div class="pixel-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <p class="mini-kicker">FEATURED FILE</p><h2>Minecraft<br>Patch</h2>
-          <div class="mini-line"><span></span></div>
-          <div class="mini-footer"><span>READY TO EXPLORE</span><b>↗</b></div>
-        </div>
-      </div>
-      <p class="floating-caption">BUILT FOR EXPLORERS <span>— 001</span></p>
-    </aside>
-  </main>
-  <footer class="home-footer">
-    <span>MINECRAFT PATCH <span class="muted">/ PERSONAL FILE HUB</span></span>
-    <span class="footer-scroll">SCROLL TO EXPLORE <b aria-hidden="true">↓</b></span>
-  </footer>
-</body>
-</html>
+<body>
+<header><a class="brand" href="#"><span class="brand-icon">DD</span><span>DRIVER DOWNLOAD</span></a><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Cari file..." autocomplete="off"></label></header>
+<main id="home">
+<section class="intro"><p class="eyebrow">WELCOME TO YOUR DOWNLOAD HUB</p><h1 id="title">DRIVER<br><span>DOWNLOAD.</span></h1><p class="sub">Pilih file. Buka detail. Lanjutkan unduhan.</p></section>
+<div class="section-head"><h2>LIBRARY</h2><span id="count">01 ITEM AVAILABLE</span></div>
+<section class="grid" id="catalog">
+<button class="tile" data-name="minecraft patch" id="minecraftTile">
+<div class="tile-art"><span class="tag">FEATURED · 001</span><img src="https://www.irisshaders.dev/images/screenshots/screen2.webp" alt="Preview dunia Minecraft" onerror="this.style.display='none'"></div>
+<div class="tile-info"><div><strong>Minecraft Patch</strong><small>Android · File download</small></div><span class="open-arrow">↗</span></div>
+</button>
+<div class="empty" id="noResults" hidden>File tidak ditemukan.</div>
+</section>
+<div class="section-head" style="margin-top:34px"><h2>COMING SOON</h2><span>MORE FILES / LATER</span></div>
+<section class="grid"><div class="error-card"><b>404</b><small>NOT FOUND</small></div><div class="error-card"><b>404</b><small>NOT FOUND</small></div><div class="error-card"><b>404</b><small>NOT FOUND</small></div></section>
+</main>
+<section class="detail-screen" id="detail" aria-hidden="true">
+<div class="detail-top"><button class="back" id="back">← KEMBALI</button><span class="brand">MINECRAFT PATCH / 001</span></div>
+<div class="detail-main">
+<div class="detail-hero">
+<div class="minecraft-logo" aria-label="Logo Minecraft Patch"><div class="block-logo"></div></div>
+<div class="detail-copy"><p class="eyebrow">ANDROID FILE · FEATURED</p><h2>MINECRAFT<br><span style="color:var(--mint)">PATCH</span></h2><p>File Minecraft Patch. Tekan tombol unduh untuk membuka halaman file di Google Drive. Setelah itu, selesaikan unduhan dari halaman Drive.</p>
+<div class="download-row"><button class="download" id="download"><span class="spinner"></span><span class="download-label">UNDUH APK</span><span class="arrow">↗</span></button><span class="status" id="status" aria-live="polite"></span></div></div>
+</div>
+<div class="preview-head"><h3>IMAGE PREVIEW</h3><span>KETUK GAMBAR UNTUK MEMPERBESAR</span></div>
+<div class="previews">
+<button class="preview" data-image="https://www.irisshaders.dev/images/screenshots/screen2.webp"><img src="https://www.irisshaders.dev/images/screenshots/screen2.webp" alt="Minecraft shader preview"><span>WORLD / SHADER VIEW</span></button>
+<button class="preview" data-image="https://www.irisshaders.dev/images/screenshots/screen1.webp"><img src="https://www.irisshaders.dev/images/screenshots/screen1.webp" alt="Minecraft visual preview" onerror="this.src='https://www.irisshaders.dev/images/screenshots/screen2.webp'"><span>LIGHT / ATMOSPHERE</span></button>
+<button class="preview" data-image="https://www.irisshaders.dev/images/screenshots/screen3.webp"><img src="https://www.irisshaders.dev/images/screenshots/screen3.webp" alt="Minecraft environment preview" onerror="this.src='https://www.irisshaders.dev/images/screenshots/screen2.webp'"><span>ENVIRONMENT / DETAIL</span></button>
+</div>
+<div class="not-found"><h3>MORE TO EXPLORE</h3><div class="error-grid"><div class="error-card"><b>404</b><small>COMING SOON</small></div><div class="error-card"><b>404</b><small>COMING SOON</small></div><div class="error-card"><b>404</b><small>COMING SOON</small></div></div></div>
+</div>
+</section>
+<div class="viewer" id="viewer"><button id="closeViewer">TUTUP ×</button><img id="viewerImage" alt="Preview gambar diperbesar"></div>
+<footer><span>DRIVER DOWNLOAD / MINECRAFT PATCH</span><span>PERSONAL FILE HUB · 2026</span></footer>
+<script>
+(()=>{
+const tile=document.getElementById('minecraftTile'),detail=document.getElementById('detail'),back=document.getElementById('back'),search=document.getElementById('search'),noResults=document.getElementById('noResults'),count=document.getElementById('count');
+function openDetail(){detail.classList.add('active');detail.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+function closeDetail(){detail.classList.remove('active');detail.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+tile.addEventListener('click',openDetail);back.addEventListener('click',closeDetail);
+search.addEventListener('input',()=>{const match='minecraft patch'.includes(search.value.trim().toLowerCase());tile.classList.toggle('hidden',!match);noResults.hidden=match;count.textContent=match?'01 ITEM AVAILABLE':'00 ITEM AVAILABLE';});
+const download=document.getElementById('download'),status=document.getElementById('status');
+download.addEventListener('click',()=>{if(download.disabled)return;download.disabled=true;download.classList.add('loading');download.querySelector('.download-label').textContent='MEMBUKA...';status.textContent='Menyiapkan tautan unduhan';setTimeout(()=>{window.open('https://drive.google.com/file/d/1FkyTTyPg881rIC90db9f-4jxf2dVyTTR/view?usp=drivesdk','_blank','noopener');download.classList.remove('loading');download.querySelector('.download-label').textContent='LINK TERBUKA';status.textContent='APK siap diunduh — selesaikan di Google Drive.';download.disabled=false;},1100);});
+const viewer=document.getElementById('viewer'),viewerImage=document.getElementById('viewerImage');
+document.querySelectorAll('.preview').forEach(p=>p.addEventListener('click',()=>{viewerImage.src=p.dataset.image;viewer.classList.add('show');}));
+function closeViewer(){viewer.classList.remove('show');viewerImage.removeAttribute('src');}
+document.getElementById('closeViewer').addEventListener('click',closeViewer);viewer.addEventListener('click',e=>{if(e.target===viewer)closeViewer();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeViewer();closeDetail();}});
+})();
+</script>
+</body></html>
