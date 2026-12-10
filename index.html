@@ -43,17 +43,46 @@ footer{border-top:1px solid var(--line);padding:24px clamp(18px,5vw,60px);displa
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}@keyframes titlePulse{0%{opacity:0;transform:translateY(15px);letter-spacing:.12em}100%{opacity:1;transform:translateY(0);letter-spacing:-.075em}}
 @media(max-width:650px){header{height:66px;padding:0 14px}.brand{font-size:8px;letter-spacing:.12em}.brand-icon{width:29px;height:29px}.search{width:min(48vw,220px);height:35px}.search input{font-size:10px}main{padding:30px 16px 55px}.intro{min-height:210px}h1{font-size:clamp(43px,13vw,67px)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile-art{height:118px}.tile-info{padding:11px}.tile-info strong{font-size:10px}.detail-main{padding:35px 17px 60px}.detail-hero{grid-template-columns:105px 1fr;gap:18px}.block-logo{transform:scale(.65) rotate(-7deg)}.minecraft-logo{border-radius:10px}.detail-copy h2{font-size:36px}.detail-copy p{font-size:10px}.download{height:43px;padding:0 13px;font-size:9px}.download-row{gap:9px}.previews{gap:8px}.preview img{height:88px}.preview span{font-size:8px;padding:8px}.error-card{height:75px;gap:5px}.error-card b{font-size:21px}.error-card small{font-size:7px}.section-head{margin-top:20px}footer{font-size:7px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Simple, bright glass refresh */
+:root{--bg:#07111d;--panel:#102235;--line:#b9eaff35;--muted:#b2c8d9;--mint:#8df7e5;--lime:#c7ff70}
+body{background:radial-gradient(ellipse at 12% 0%,#1b8bd044,transparent 38%),radial-gradient(ellipse at 90% 28%,#20d6ad26,transparent 35%),#07111d}
+header{background:#0a1b2bd9;border-bottom-color:#9cecff33;box-shadow:0 8px 35px #0003}
+.brand-icon{border-radius:50%;background:#8df7e51c;border:1px solid #8df7e5aa;color:#8df7e5;font-size:17px}
+.search{border-radius:999px;background:#b7eaff12;border-color:#a9eaff55;color:#dffaff}
+.search input::placeholder{color:#a9c5d8}
+.intro .eyebrow{color:#8df7e5}
+h1 span{color:#8df7e5;text-shadow:0 0 28px #4cf5d633}
+.tile{border-radius:16px;background:linear-gradient(145deg,#16374a99,#102235bb);border-color:#a8eaff4a;backdrop-filter:blur(18px);box-shadow:inset 0 1px #ffffff18}
+.tile:hover{border-color:#8df7e5;box-shadow:0 15px 45px #00d9c02b,inset 0 1px #ffffff28}
+.tile-art{background:linear-gradient(135deg,#087f83,#193c6a)}
+.tile-art:after{background:linear-gradient(0deg,#07111dcc,transparent 75%)}
+.tag{border-radius:999px;background:#071c27dd;color:#c7ff70;border-color:#c7ff7080}
+.tile-info{padding:16px}
+.open-arrow{width:auto;height:34px;padding:0 12px;border-radius:999px;background:#8df7e5;color:#08202b;border:0;font-size:10px;font-weight:950;letter-spacing:.05em}
+.detail-screen{background:radial-gradient(ellipse at 50% 8%,#16a9a055,transparent 43%),#07111d}
+.back{border-radius:999px;background:#b8eaff14;border-color:#a8eaff66;color:#eafaff}
+.minecraft-logo{border-radius:22px;background:linear-gradient(145deg,#1b6670,#12294b);border-color:#8df7e588;box-shadow:0 20px 65px #00bfa533}
+.download{border-radius:999px;background:linear-gradient(110deg,#c7ff70,#8df7e5);box-shadow:0 8px 28px #61f5cf33;font-size:11px}
+.status{color:#a8ffcf}
+.preview{border-radius:14px;border-color:#a8eaff44;background:#102235}
+.preview img{background:linear-gradient(135deg,#087f83,#193c6a)}
+.error-card{border-radius:14px;background:#10223588;border-color:#a8eaff30}
+.viewer button{border-radius:999px}
+footer{border-color:#9cecff33}
+@media(max-width:650px){.tile{border-radius:13px}.tile-info{padding:12px 10px}.open-arrow{height:30px;padding:0 9px;font-size:9px}}
+
 </style>
 </head>
 <body>
-<header><a class="brand" href="#"><span class="brand-icon">DD</span><span>DRIVER DOWNLOAD</span></a><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Cari file..." autocomplete="off"></label></header>
+<header><a class="brand" href="#"><span class="brand-icon" aria-hidden="true">⬇</span><span>DRIVER DOWNLOAD</span></a><label class="search"><span aria-hidden="true">🔍</span><input id="search" type="search" placeholder="Cari file..." autocomplete="off"></label></header>
 <main id="home">
 <section class="intro"><p class="eyebrow">WELCOME TO YOUR DOWNLOAD HUB</p><h1 id="title">DRIVER<br><span>DOWNLOAD.</span></h1><p class="sub">Pilih file. Buka detail. Lanjutkan unduhan.</p></section>
 <div class="section-head"><h2>LIBRARY</h2><span id="count">01 ITEM AVAILABLE</span></div>
 <section class="grid" id="catalog">
 <button class="tile" data-name="minecraft patch" id="minecraftTile">
 <div class="tile-art"><span class="tag">FEATURED · 001</span><img src="https://www.irisshaders.dev/images/screenshots/screen2.webp" alt="Preview dunia Minecraft" onerror="this.style.display='none'"></div>
-<div class="tile-info"><div><strong>Minecraft Patch</strong><small>Android · File download</small></div><span class="open-arrow">↗</span></div>
+<div class="tile-info"><div><strong>Minecraft Patch</strong><small>Android · File download</small></div><span class="open-arrow">BUKA →</span></div>
 </button>
 <div class="empty" id="noResults" hidden>File tidak ditemukan.</div>
 </section>
@@ -61,12 +90,12 @@ footer{border-top:1px solid var(--line);padding:24px clamp(18px,5vw,60px);displa
 <section class="grid"><div class="error-card"><b>404</b><small>NOT FOUND</small></div><div class="error-card"><b>404</b><small>NOT FOUND</small></div><div class="error-card"><b>404</b><small>NOT FOUND</small></div></section>
 </main>
 <section class="detail-screen" id="detail" aria-hidden="true">
-<div class="detail-top"><button class="back" id="back">← KEMBALI</button><span class="brand">MINECRAFT PATCH / 001</span></div>
+<div class="detail-top"><button class="back" id="back">← Kembali</button><span class="brand">MINECRAFT PATCH / 001</span></div>
 <div class="detail-main">
 <div class="detail-hero">
 <div class="minecraft-logo" aria-label="Logo Minecraft Patch"><div class="block-logo"></div></div>
 <div class="detail-copy"><p class="eyebrow">ANDROID FILE · FEATURED</p><h2>MINECRAFT<br><span style="color:var(--mint)">PATCH</span></h2><p>File Minecraft Patch. Tekan tombol unduh untuk membuka halaman file di Google Drive. Setelah itu, selesaikan unduhan dari halaman Drive.</p>
-<div class="download-row"><button class="download" id="download"><span class="spinner"></span><span class="download-label">UNDUH APK</span><span class="arrow">↗</span></button><span class="status" id="status" aria-live="polite"></span></div></div>
+<div class="download-row"><button class="download" id="download"><span class="spinner"></span><span class="download-label">UNDUH APK</span><span class="arrow">⬇</span></button><span class="status" id="status" aria-live="polite"></span></div></div>
 </div>
 <div class="preview-head"><h3>IMAGE PREVIEW</h3><span>KETUK GAMBAR UNTUK MEMPERBESAR</span></div>
 <div class="previews">
@@ -77,7 +106,7 @@ footer{border-top:1px solid var(--line);padding:24px clamp(18px,5vw,60px);displa
 <div class="not-found"><h3>MORE TO EXPLORE</h3><div class="error-grid"><div class="error-card"><b>404</b><small>COMING SOON</small></div><div class="error-card"><b>404</b><small>COMING SOON</small></div><div class="error-card"><b>404</b><small>COMING SOON</small></div></div></div>
 </div>
 </section>
-<div class="viewer" id="viewer"><button id="closeViewer">TUTUP ×</button><img id="viewerImage" alt="Preview gambar diperbesar"></div>
+<div class="viewer" id="viewer"><button id="closeViewer">Tutup ✕</button><img id="viewerImage" alt="Preview gambar diperbesar"></div>
 <footer><span>DRIVER DOWNLOAD / MINECRAFT PATCH</span><span>PERSONAL FILE HUB · 2026</span></footer>
 <script>
 (()=>{
