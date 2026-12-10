@@ -109,6 +109,20 @@ html,body,body *{-webkit-tap-highlight-color:transparent;-webkit-user-select:non
 img,svg{-webkit-user-drag:none;user-select:none}
 input,textarea{ -webkit-user-select:text; user-select:text}
 button,a,[role="button"]{ -webkit-touch-callout:none}
+
+/* Reviews: native app-detail styling */
+.review-section{margin-top:58px;padding-top:28px;border-top:1px solid #a8eaff35}
+.review-title{font-size:20px;letter-spacing:-.04em;margin:0 0 8px}.review-title span{color:var(--mint)}
+.review-layout{display:grid;grid-template-columns:1fr minmax(250px,.8fr);gap:14px;margin-top:18px}
+.review-box{border:1px solid #a8eaff35;border-radius:16px;background:#102235aa;padding:18px;backdrop-filter:blur(14px)}
+.review-average{display:flex;align-items:center;gap:12px;margin-bottom:14px}.review-average strong{font-size:38px}.review-stars{color:#ffd66e;letter-spacing:2px;font-size:18px}
+.review-entry{padding:13px 0;border-top:1px solid #ffffff18}.review-entry:first-child{border-top:0}.review-entry b{font-size:12px}.review-entry p{font-size:12px;color:#c0d1df;line-height:1.6;margin:8px 0 0;overflow-wrap:anywhere}.review-muted{font-size:10px;color:#9ab0c2}
+.review-box label{display:block;font-size:11px;color:#c4d8e6;margin:14px 0 7px}.review-box input,.review-box textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #a8eaff35;background:#071522;color:#fff;font:inherit;font-size:12px}.review-box textarea{min-height:85px;resize:vertical}
+.review-stars-pick{display:flex;gap:5px}.review-stars-pick button{border:0;background:none;color:#60778a;font-size:28px;padding:0 2px}.review-stars-pick button.active{color:#ffd66e}
+.review-send{width:100%;margin-top:14px;border:0;border-radius:999px;padding:13px;background:linear-gradient(100deg,#c7ff70,#8df7e5);color:#09251f;font-size:11px;font-weight:1000}
+.review-status{font-size:11px;color:#a8ffcf;min-height:16px;margin:10px 0 0}
+@media(max-width:650px){.review-layout{grid-template-columns:1fr}.review-box{padding:15px}}
+
 </style>
 </head>
 <body>
@@ -142,6 +156,29 @@ button,a,[role="button"]{ -webkit-touch-callout:none}
 <button class="preview" data-image="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20540%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%238ddcff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f4f4bd%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22960%22%20height%3D%22540%22%20fill%3D%22url(%23s)%22%2F%3E%3Cpath%20d%3D%22M0%20300%20180%20130%20330%20290%20500%20100%20690%20290%20830%20150%20960%20280v260H0z%22%20fill%3D%22%2391b6a0%22%2F%3E%3Cpath%20d%3D%22M0%20360%20190%20220%20350%20370%20550%20210%20740%20370%20900%20230%20960%20290v250H0z%22%20fill%3D%22%23568c67%22%2F%3E%3Cpath%20d%3D%22M0%20400h960v140H0z%22%20fill%3D%22%23347a4c%22%2F%3E%3Cpath%20d%3D%22M120%20340h150v120H120zm540-20h170v140H660z%22%20fill%3D%22%238d684b%22%2F%3E%3Cpath%20d%3D%22M100%20310h190v40H100zm520-30h210v45H620z%22%20fill%3D%22%23b28a5d%22%2F%3E%3Cpath%20d%3D%22M180%20460h45v80h-45zm540%200h50v80h-50z%22%20fill%3D%22%2361452f%22%2F%3E%3Cpath%20d%3D%22M0%20510h960v30H0z%22%20fill%3D%22%23205c3b%22%2F%3E%3C%2Fsvg%3E"><img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20540%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%238ddcff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f4f4bd%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22960%22%20height%3D%22540%22%20fill%3D%22url(%23s)%22%2F%3E%3Cpath%20d%3D%22M0%20300%20180%20130%20330%20290%20500%20100%20690%20290%20830%20150%20960%20280v260H0z%22%20fill%3D%22%2391b6a0%22%2F%3E%3Cpath%20d%3D%22M0%20360%20190%20220%20350%20370%20550%20210%20740%20370%20900%20230%20960%20290v250H0z%22%20fill%3D%22%23568c67%22%2F%3E%3Cpath%20d%3D%22M0%20400h960v140H0z%22%20fill%3D%22%23347a4c%22%2F%3E%3Cpath%20d%3D%22M120%20340h150v120H120zm540-20h170v140H660z%22%20fill%3D%22%238d684b%22%2F%3E%3Cpath%20d%3D%22M100%20310h190v40H100zm520-30h210v45H620z%22%20fill%3D%22%23b28a5d%22%2F%3E%3Cpath%20d%3D%22M180%20460h45v80h-45zm540%200h50v80h-50z%22%20fill%3D%22%2361452f%22%2F%3E%3Cpath%20d%3D%22M0%20510h960v30H0z%22%20fill%3D%22%23205c3b%22%2F%3E%3C%2Fsvg%3E" alt="Minecraft environment preview" onerror="this.src='https://www.irisshaders.dev/images/screenshots/screen2.webp'"><span>ENVIRONMENT / DETAIL</span></button>
 </div>
 <div class="not-found"><h3>MORE TO EXPLORE</h3><div class="error-grid"><div class="error-card"><b>404</b><small>COMING SOON</small></div><div class="error-card"><b>404</b><small>COMING SOON</small></div><div class="error-card"><b>404</b><small>COMING SOON</small></div></div></div>
+
+<section class="review-section" id="appReviews">
+  <h3 class="review-title">ULASAN <span>&amp; RATING</span></h3>
+  <div class="review-muted">Bagikan pengalamanmu tentang aplikasi ini.</div>
+  <div class="review-layout">
+    <div class="review-box">
+      <div class="review-average"><strong id="reviewAverage">—</strong><div><div class="review-stars" id="reviewAverageStars">☆☆☆☆☆</div><div class="review-muted" id="reviewTotal">Memuat ulasan…</div></div></div>
+      <div id="reviewItems"><p class="review-muted">Menghubungkan database…</p></div>
+    </div>
+    <form class="review-box" id="appReviewForm">
+      <b>Tulis komentar</b>
+      <label>Rating bintang</label>
+      <div class="review-stars-pick" id="reviewStarPick">
+        <button type="button" data-star="1" aria-label="1 bintang">★</button><button type="button" data-star="2" aria-label="2 bintang">★</button><button type="button" data-star="3" aria-label="3 bintang">★</button><button type="button" data-star="4" aria-label="4 bintang">★</button><button type="button" data-star="5" aria-label="5 bintang">★</button>
+      </div>
+      <label for="appReviewName">Nama tampilan</label><input id="appReviewName" maxlength="32" required placeholder="Nama kamu">
+      <label for="appReviewText">Komentar</label><textarea id="appReviewText" maxlength="500" required placeholder="Tulis ulasan…"></textarea>
+      <button class="review-send" id="appReviewSend" type="submit">KIRIM ULASAN ↗</button>
+      <p class="review-status" id="appReviewStatus" role="status"></p>
+      <p class="review-muted">Jangan tulis informasi pribadi. Ulasan dapat dibaca pengunjung lain.</p>
+    </form>
+  </div>
+</section>
 </div>
 </section>
 <div class="viewer" id="viewer"><button id="closeViewer">Tutup ✕</button><img id="viewerImage" alt="Preview gambar diperbesar"></div>
@@ -164,4 +201,19 @@ document.getElementById('closeViewer').addEventListener('click',closeViewer);vie
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeViewer();closeDetail();}});
 })();
 </script>
+
+<script type="module">
+/* Firebase Firestore setup: fill these values from Firebase Web App config. */
+const reviewFirebaseConfig={apiKey:"ISI_API_KEY",authDomain:"ISI_PROJECT_ID.firebaseapp.com",projectId:"ISI_PROJECT_ID",appId:"ISI_APP_ID"};
+const $=id=>document.getElementById(id), form=$("appReviewForm"),status=$("appReviewStatus"),list=$("reviewItems"),send=$("appReviewSend"),stars=[...document.querySelectorAll("#reviewStarPick button")];
+let chosen=0,dbApi=null,db=null;
+stars.forEach(b=>b.addEventListener("click",()=>{chosen=Number(b.dataset.star);stars.forEach(x=>x.classList.toggle("active",Number(x.dataset.star)<=chosen))}));
+const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(items){list.replaceChildren();if(!items.length){list.innerHTML='<p class="review-muted">Belum ada ulasan. Jadilah yang pertama!</p>';return}items.forEach(x=>{const el=document.createElement("article");el.className="review-entry";el.innerHTML='<b>'+esc(x.name)+'</b><div class="review-stars">'+("★".repeat(Math.max(0,Math.min(5,Number(x.rating)||0))))+("☆".repeat(5-Math.max(0,Math.min(5,Number(x.rating)||0))))+'</div><p>'+esc(x.text)+'</p>';list.append(el)});const avg=items.reduce((a,x)=>a+Number(x.rating||0),0)/items.length;$("reviewAverage").textContent=avg.toFixed(1);$("reviewAverageStars").textContent="★".repeat(Math.round(avg))+"☆".repeat(5-Math.round(avg));$("reviewTotal").textContent=items.length+" ulasan"}
+async function load(){const q=dbApi.query(dbApi.collection(db,"minecraft_patch_reviews"),dbApi.orderBy("createdAt","desc"));const snap=await dbApi.getDocs(q);render(snap.docs.map(d=>d.data()))}
+if(reviewFirebaseConfig.apiKey==="ISI_API_KEY"||reviewFirebaseConfig.projectId==="ISI_PROJECT_ID"){ $("reviewTotal").textContent="Database belum disambungkan";list.innerHTML='<p class="review-muted">Bagian ulasan sudah siap. Hubungkan Firebase untuk menyimpan dan menampilkan komentar secara permanen.</p>';status.textContent="Menunggu konfigurasi Firebase."}
+else{try{const a=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),f=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");db=a.initializeApp(reviewFirebaseConfig);dbApi=f;await load();status.textContent="Database terhubung."}catch(e){console.error(e);status.textContent="Gagal menghubungkan Firebase."}}
+form.addEventListener("submit",async e=>{e.preventDefault();if(!db){status.textContent="Firebase belum dikonfigurasi; ulasan belum disimpan.";return}const name=$("appReviewName").value.trim(),text=$("appReviewText").value.trim();if(!chosen){status.textContent="Pilih rating bintang dulu.";return}if(name.length<2||text.length<3){status.textContent="Nama atau komentar terlalu singkat.";return}send.disabled=true;send.textContent="MENGIRIM…";try{await dbApi.addDoc(dbApi.collection(db,"minecraft_patch_reviews"),{name,text,rating:chosen,createdAt:dbApi.serverTimestamp()});form.reset();chosen=0;stars.forEach(x=>x.classList.remove("active"));await load();status.textContent="Ulasan berhasil disimpan."}catch(e){console.error(e);status.textContent="Gagal mengirim. Periksa koneksi dan Firestore Rules."}finally{send.disabled=false;send.textContent="KIRIM ULASAN ↗"}});
+</script>
+
 </body></html>
