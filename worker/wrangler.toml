@@ -6,5 +6,5 @@ workers_dev = true
 [vars]
 GITHUB_OWNER = "LinuxDev-commants"
 GITHUB_REPO = "drive-download"
-GITHUB_DISCUSSION_NUMBER = "1"
+GITHUB_DISCUSSION_NUMBER = ""
 ALLOWED_ORIGIN = "https://linuxdev-commants.github.io"
