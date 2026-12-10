@@ -103,6 +103,12 @@ footer{border-color:#9cecff33}
 .tile-art.app-art .tile-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:-1}
 .tile-art.app-art:after{z-index:0}
 .tile-art.app-art .app-icon{position:relative;z-index:1}
+
+/* Prevent accidental blue selection/tap highlight; keep search editable */
+html,body,body *{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+img,svg{-webkit-user-drag:none;user-select:none}
+input,textarea{ -webkit-user-select:text; user-select:text}
+button,a,[role="button"]{ -webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -114,7 +120,7 @@ footer{border-color:#9cecff33}
 <div class="tile" data-name="minecraft patch" id="minecraftTile" role="button" tabindex="0" aria-label="Detail Minecraft Patch">
 <div class="tile-art app-art"><img class="tile-background" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20540%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2352c8ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d7f7ff%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22960%22%20height%3D%22540%22%20fill%3D%22url(%23s)%22%2F%3E%3Ccircle%20cx%3D%22760%22%20cy%3D%22105%22%20r%3D%2255%22%20fill%3D%22%23fff2a8%22%2F%3E%3Cpath%20d%3D%22M0%20300h960v240H0z%22%20fill%3D%22%2369b84d%22%2F%3E%3Cpath%20d%3D%22M0%20360h960v180H0z%22%20fill%3D%22%23398b3f%22%2F%3E%3Cpath%20d%3D%22M0%20260h180v80H0zm180-50h160v130H180zm510%2010h270v110H690z%22%20fill%3D%22%235b9e4a%22%2F%3E%3Cpath%20d%3D%22M80%20300h70v-90h-70zm30-130h110v120H110z%22%20fill%3D%22%232f7845%22%2F%3E%3Cpath%20d%3D%22M120%20120h95v80h-95z%22%20fill%3D%22%233e9d52%22%2F%3E%3Cpath%20d%3D%22M430%20260h110v110H430z%22%20fill%3D%22%238d6545%22%2F%3E%3Cpath%20d%3D%22M410%20230h150v40H410z%22%20fill%3D%22%23a8794c%22%2F%3E%3Cpath%20d%3D%22M430%20370h110v170H430z%22%20fill%3D%22%236e4934%22%2F%3E%3Cpath%20d%3D%22M600%20330h100v100H600z%22%20fill%3D%22%238a6548%22%2F%3E%3Cpath%20d%3D%22M600%20300h100v35H600z%22%20fill%3D%22%23a77a50%22%2F%3E%3Cpath%20d%3D%22M720%20390h240v150H720z%22%20fill%3D%22%23286d39%22%2F%3E%3Cpath%20d%3D%22M760%20350h160v50H760z%22%20fill%3D%22%234c9d45%22%2F%3E%3Cpath%20d%3D%22M250%20400h70v70h-70zm-30%2070h130v70H220z%22%20fill%3D%22%23b4d96c%22%2F%3E%3Cpath%20d%3D%22M0%20500h960v40H0z%22%20fill%3D%22%23245b35%22%2F%3E%3C%2Fsvg%3E" alt="Ilustrasi dunia blok Minecraft"><span class="app-icon" aria-hidden="true">M</span><span class="tag">APLIKASI ANDROID</span></div>
 <div class="tile-info"><div><strong>Minecraft Patch</strong><small>File Android · Tekan untuk detail</small></div></div>
-<div class="tile-action"><button class="quick-download" id="quickDownload" type="button"><span aria-hidden="true">⬇</span> UNDUH SEKARANG</button></div>
+<div class="tile-action"><button class="quick-download" id="quickDownload" type="button"><span aria-hidden="true">⬇</span> BUKA FILE DI DRIVE</button></div>
 </div>
 <div class="empty" id="noResults" hidden>File tidak ditemukan.</div>
 </section>
@@ -126,8 +132,8 @@ footer{border-color:#9cecff33}
 <div class="detail-main">
 <div class="detail-hero">
 <div class="minecraft-logo" aria-label="Logo Minecraft Patch"><div class="block-logo"></div></div>
-<div class="detail-copy"><p class="eyebrow">ANDROID FILE · FEATURED</p><h2>MINECRAFT<br><span style="color:var(--mint)">PATCH</span></h2><p>File Minecraft Patch. Tekan tombol hijau UNDUH SEKARANG. Halaman Google Drive akan terbuka; lalu tekan tombol Download di sana.</p>
-<div class="download-row"><button class="download" id="download"><span class="spinner"></span><span class="download-label">UNDUH SEKARANG</span><span class="arrow">⬇</span></button><span class="status" id="status" aria-live="polite"></span></div></div>
+<div class="detail-copy"><p class="eyebrow">ANDROID FILE · FEATURED</p><h2>MINECRAFT<br><span style="color:var(--mint)">PATCH</span></h2><p>File Minecraft Patch. Tombol ini hanya membuka halaman Google Drive. File tidak dipasang otomatis. Tekan Download di Google Drive, lalu pilih file APK untuk memasangnya secara manual jika kamu memang ingin.</p>
+<div class="download-row"><button class="download" id="download"><span class="spinner"></span><span class="download-label">BUKA FILE DI DRIVE</span><span class="arrow">⬇</span></button><span class="status" id="status" aria-live="polite"></span></div></div>
 </div>
 <div class="preview-head"><h3>IMAGE PREVIEW</h3><span>KETUK GAMBAR UNTUK MEMPERBESAR</span></div>
 <div class="previews">
@@ -150,7 +156,7 @@ const driveUrl='https://drive.google.com/file/d/1FkyTTyPg881rIC90db9f-4jxf2dVyTT
 document.getElementById('quickDownload').addEventListener('click',e=>{e.stopPropagation();window.open(driveUrl,'_blank','noopener');});
 search.addEventListener('input',()=>{const match='minecraft patch'.includes(search.value.trim().toLowerCase());tile.classList.toggle('hidden',!match);noResults.hidden=match;count.textContent=match?'01 ITEM AVAILABLE':'00 ITEM AVAILABLE';});
 const download=document.getElementById('download'),status=document.getElementById('status');
-download.addEventListener('click',()=>{if(download.disabled)return;download.disabled=true;download.classList.add('loading');download.querySelector('.download-label').textContent='MEMBUKA...';status.textContent='Menyiapkan tautan unduhan';setTimeout(()=>{window.open(driveUrl,'_blank','noopener');download.classList.remove('loading');download.querySelector('.download-label').textContent='LINK TERBUKA';status.textContent='APK siap diunduh — selesaikan di Google Drive.';download.disabled=false;},1100);});
+download.addEventListener('click',()=>{if(download.disabled)return;download.disabled=true;download.classList.add('loading');window.open(driveUrl,'_blank','noopener');status.textContent='Google Drive terbuka. Unduh file secara manual di sana; tidak ada pemasangan otomatis.';});
 const viewer=document.getElementById('viewer'),viewerImage=document.getElementById('viewerImage');
 document.querySelectorAll('.preview').forEach(p=>p.addEventListener('click',()=>{viewerImage.src=p.dataset.image;viewer.classList.add('show');}));
 function closeViewer(){viewer.classList.remove('show');viewerImage.removeAttribute('src');}
