@@ -1,0 +1,35 @@
+name: Validate Minecraft Patch
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check js/config.js
+          node --check js/main.js
+          node --check js/minecraft.js
+          node --check worker/src/index.js
+      - name: Verify required website files and Drive ID
+        run: |
+          test -s index.html
+          test -s minecraft.html
+          test -s css/styles.css
+          grep -q '1FkyTTyPg881rIC90db9f-4jxf2dVyTTR' js/config.js
+          grep -q 'id="detailsDialog"' minecraft.html
+          grep -q 'id="downloadButton"' minecraft.html
