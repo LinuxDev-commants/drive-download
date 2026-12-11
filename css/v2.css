@@ -186,3 +186,37 @@ html[data-motion="reduced"] *,html[data-motion="reduced"] *::before,html[data-mo
  .upload-shell .wizard-actions button{flex:1;padding:0 10px}
 }
 @media(prefers-reduced-motion:reduce){.tile,.upload-shell *{transition:none!important;animation:none!important}}
+
+
+/* Direct download actions */
+.detail-drive-links{align-items:center;gap:10px}
+.detail-drive-link.download-primary{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:48px;padding:14px 22px;border-radius:12px;
+  background:linear-gradient(110deg,#d4ff73 0%,#8df7d8 100%);
+  color:#08231b;border:1px solid rgba(220,255,171,.9);
+  box-shadow:0 8px 24px rgba(141,247,216,.2),inset 0 1px 0 #ffffff9c;
+  font-size:11px;font-weight:1000;letter-spacing:.09em;
+}
+.detail-drive-link.download-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(141,247,216,.3)}
+.detail-drive-link.drive-secondary{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.2);
+  color:#c4d2df;border-radius:12px;
+}
+.release-actions{display:flex;flex:none;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.release-row .release-download,.release-row .release-drive{
+  display:inline-flex;align-items:center;justify-content:center;min-height:36px;
+  padding:9px 12px;border-radius:9px;text-decoration:none;font-size:9px;font-weight:950;
+}
+.release-row .release-download{
+  color:#10251b;background:linear-gradient(110deg,#d4ff73,#8df7d8);
+  border:1px solid rgba(220,255,171,.7);box-shadow:0 5px 16px rgba(141,247,216,.14);
+}
+.release-row .release-drive{color:#b9d1df;border:1px solid rgba(255,255,255,.17);background:#ffffff08}
+@media(max-width:560px){
+  .detail-drive-links{display:grid;grid-template-columns:1fr 1fr}
+  .detail-drive-link.download-primary,.detail-drive-link.drive-secondary{width:100%;padding:12px 9px;font-size:9px}
+  .release-row{align-items:flex-start;flex-direction:column}
+  .release-actions{width:100%;justify-content:flex-start}
+}
