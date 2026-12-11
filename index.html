@@ -318,7 +318,7 @@ function driveInfo(value){
     const u=new URL(String(value||"").trim());
     if(!["drive.google.com","drive.usercontent.google.com"].includes(u.hostname.toLowerCase()))return null;
     const parts=u.pathname.split("/");
-    let id=u.searchParams.get("id");if(!id){const dIndex=parts.indexOf("d");if(dIndex>=0)id=parts[dIndex+1];}
+    let id=u.searchParams.get("id");if(!id){const dIndex=parts.indexOf("d"),folderIndex=parts.indexOf("folders");if(dIndex>=0)id=parts[dIndex+1];else if(folderIndex>=0)id=parts[folderIndex+1];}
     if(!id||id.length<10)return null;
     return {id:id,url:u.href,preview:"https://drive.google.com/uc?export=view&id="+encodeURIComponent(id)};
   }catch(e){return null}
@@ -412,8 +412,7 @@ function startCatalog(){
   },err=>{
     console.error("Catalog read error:",err);
     $("count").textContent="FIREBASE BELUM TERHUBUNG";
-    if(err.code==="permission-denied"){$("catalog").innerHTML='<div class="empty">Firestore menolak akses katalog. Tambahkan aturan baca untuk koleksi game_catalog.</div>';}
-    else $("catalog").innerHTML='<div class="empty">Gagal memuat katalog. Periksa koneksi internet.</div>';
+    games=[DEFAULT_GAME];renderCatalog();const notice=document.createElement("div");notice.className="empty";notice.textContent=err.code==="permission-denied"?"Firebase menolak akses koleksi game_catalog. Tambahkan Firestore Rules untuk katalog.":"Katalog Firebase belum termuat. Game bawaan tetap ditampilkan."; $("catalog").append(notice);
   });
 }
 startCatalog();
