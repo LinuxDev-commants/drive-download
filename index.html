@@ -103,6 +103,9 @@ footer{border-color:#9cecff33}
 .tile-art.app-art .tile-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0;pointer-events:auto}
 .tile-art.app-art:after{z-index:1;pointer-events:none}
 .tile-art.app-art .app-icon{position:relative;z-index:2}
+#globalToast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,18px);z-index:1200;width:min(92vw,430px);padding:14px 17px;border:1px solid #8df7e588;border-radius:14px;background:#102c3df2;color:#eafff7;box-shadow:0 15px 50px #0009;font-size:12px;line-height:1.5;opacity:0;visibility:hidden;transition:.25s;pointer-events:none}
+#globalToast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#globalToast.error{border-color:#ff8585;color:#ffe5e5}
 
 /* Prevent accidental blue selection/tap highlight; keep search editable */
 html,body,body *{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -300,7 +303,7 @@ footer{background:#07111c;border-color:#9cecff25}
     </form>
   </section>
 </div>
-<div class="viewer" id="viewer"><button id="closeViewer">Tutup ✕</button><img id="viewerImage" alt="Preview gambar diperbesar"></div>
+<div class="viewer" id="viewer"><button id="closeViewer">Tutup ✕</button><img id="viewerImage" alt="Preview gambar diperbesar"></div><div id="globalToast" role="status" aria-live="polite"></div>
 <footer><span>DRIVER DOWNLOAD / MINECRAFT PATCH</span><span>PERSONAL FILE HUB · 2026</span></footer>
 <script>
 /* Fallback click path: the built-in Minecraft detail remains reachable even if Firebase's module cannot load. */
@@ -357,6 +360,7 @@ function driveInfo(value){
 }
 function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function getDriveInfos(value){return String(value||"").split(/[\n,]+/).map(x=>driveInfo(x.trim())).filter(Boolean);}
+function showToast(message,isError=false){const el=$("globalToast");if(!el)return;el.textContent=message;el.className=isError?"show error":"show";window.clearTimeout(showToast.timer);showToast.timer=window.setTimeout(()=>{el.className="";},5200);}
 function openDrive(url){const info=driveInfo(url);if(!info)return;window.open(info.url,"_blank","noopener,noreferrer");}
 function renderCatalog(){
   const root=$("catalog");root.replaceChildren();
@@ -372,7 +376,7 @@ function renderCatalog(){
     card.innerHTML='<div class="tile-art app-art"><img class="tile-background" src="'+escapeHtml(artSrc)+'" alt="Gambar '+escapeHtml(g.name)+'" onerror="this.src=\''+DEFAULT_ART+'\'"><span class="app-icon app-icon-fallback">'+iconMarkup+'</span><span class="tag">'+escapeHtml(g.category.toUpperCase())+'</span></div><div class="tile-info"><div><strong>'+escapeHtml(g.name)+'</strong><small>File tersimpan di Google Drive</small></div><span class="open-arrow">DETAIL ↗</span></div><div class="tile-meta">GOOGLE DRIVE · ANDROID / GAME <span class="detail-cta">LIHAT DETAIL ↗</span></div>';
     card.addEventListener("click",()=>openDetail(g));card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openDetail(g);}});
     const icon=card.querySelector(".app-icon");icon.setAttribute("aria-label","Buka detail "+g.name);icon.style.cursor="pointer";
-    const cover=card.querySelector(".tile-background");cover.addEventListener("click",e=>{if(artInfo){e.stopPropagation();openDrive(g.imageDriveUrl);}});
+    const cover=card.querySelector(".tile-background");cover.style.pointerEvents="none";
     root.append(card);
   });
 }
@@ -392,7 +396,7 @@ function openDetail(g){
   if(driveInfo(g.iconDriveUrl)){const ico=document.createElement("a");ico.className="detail-drive-link";ico.href=driveInfo(g.iconDriveUrl).url;ico.target="_blank";ico.rel="noopener noreferrer";ico.textContent="BUKA IKON DI DRIVE ↗";links.append(ico);}
   $("status").textContent="File dibuka melalui Google Drive; tidak ada instalasi otomatis.";
   const previews=$("detailPreviews");previews.replaceChildren();
-  const imageInfos=getDriveInfos(g.imageDriveUrl);if(imageInfos.length){imageInfos.forEach((info,index)=>{const p=document.createElement("a");p.className="preview";p.href=info.url;p.target="_blank";p.rel="noopener noreferrer";p.innerHTML='<img loading="lazy" src="'+escapeHtml(info.preview)+'" alt="Preview '+escapeHtml(g.name)+' '+(index+1)+'"><span>GAMBAR '+(index+1)+' / BUKA DRIVE</span>';previews.append(p);});}
+  const imageInfos=getDriveInfos(g.imageDriveUrl);if(imageInfos.length){imageInfos.forEach((info,index)=>{const p=document.createElement("a");p.className="preview";p.href=info.url;p.target="_blank";p.rel="noopener noreferrer";p.innerHTML='<img loading="lazy" src="'+escapeHtml(info.preview)+'" alt="Preview '+escapeHtml(g.name)+' '+(index+1)+'" onerror="this.onerror=null;this.src=\'https://drive.google.com/uc?export=view&id='+encodeURIComponent(info.id)+'\'"><span>GAMBAR '+(index+1)+' / BUKA DRIVE</span>';previews.append(p);});}
   else{const p=document.createElement("div");p.className="preview";p.innerHTML='<img src="'+DEFAULT_ART+'" alt="Ilustrasi game"><span>GAME / APP PREVIEW</span>';previews.append(p);}
   $("appReviews").hidden=false;
 }
@@ -425,15 +429,15 @@ $("addGameForm").addEventListener("submit",async e=>{
   status.textContent="Memvalidasi tautan dan menyiapkan data…";status.className="save-status";progress.hidden=false;$("uploadProgressText").textContent="MENGIRIM DATA KE FIREBASE…";
   try{
     const imageLinks=image.split(/[\n,]+/).map(x=>x.trim()).filter(Boolean);const data={name,category:$("gameCategory").value,description:$("gameDescription").value.trim(),apkDriveUrl:driveInfo(apk).url,iconDriveUrl:icon?driveInfo(icon).url:"",imageDriveUrl:imageLinks.map(x=>driveInfo(x)?.url).filter(Boolean).join("\n"),createdAt:serverTimestamp()};
-    status.textContent="Sedang dikirim di latar belakang. Kamu bisa lanjut memakai website.";
+    status.textContent="Sedang dikirim di latar belakang. Kamu bisa lanjut memakai website.";showToast("Mengirim game ke katalog… proses berjalan di latar belakang.");
     $("addGameModal").classList.remove("active");$("addGameModal").setAttribute("aria-hidden","true");
     $("addGameForm").reset();validateApk();validateIcon();validateImage();
     await withTimeout(addDoc(collection(db,"game_catalog"),data),20000);
-    status.textContent="✓ Game berhasil dikirim dan masuk katalog.";
+    status.textContent="✓ Game berhasil dikirim dan masuk katalog.";showToast("Game berhasil ditambahkan ke katalog.");
   }catch(err){
     console.error("Save game error:",err);
     status.textContent=err.message&&err.message.includes("WAKTU HABIS")?err.message:(err.code==="permission-denied"?"DITOLAK FIRESTORE RULES — aturan game_catalog belum diizinkan.": "Gagal menyimpan. Periksa internet, Firebase, dan Firestore Rules.");
-    status.className="save-status error";
+    status.className="save-status error";showToast(status.textContent,true);
   }finally{
     btn.disabled=false;btn.classList.remove("busy");$("saveGameButton").querySelector(".save-button-text").textContent="SIMPAN KE FIREBASE";progress.hidden=true;
   }
