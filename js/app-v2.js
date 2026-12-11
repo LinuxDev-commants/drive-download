@@ -101,6 +101,10 @@ function driveInfos(value) {
     .filter(Boolean);
 }
 
+function driveDownloadUrl(info) {
+  return info ? "https://drive.google.com/uc?export=download&id=" + encodeURIComponent(info.id) : "";
+}
+
 function showToast(message, isError = false) {
   const el = $("globalToast");
   if (!el) return;
@@ -348,12 +352,25 @@ function renderReleaseHistory(items) {
 
     const fileInfo = driveInfo(release.apkDriveUrl);
     if (fileInfo) {
-      const link = document.createElement("a");
-      link.href = fileInfo.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "BUKA FILE ↗";
-      row.append(copy, link);
+      const actions = document.createElement("div");
+      actions.className = "release-actions";
+
+      const download = document.createElement("a");
+      download.className = "release-download";
+      download.href = driveDownloadUrl(fileInfo);
+      download.target = "_blank";
+      download.rel = "noopener noreferrer";
+      download.textContent = "↓ UNDUH";
+
+      const openDrive = document.createElement("a");
+      openDrive.className = "release-drive";
+      openDrive.href = fileInfo.url;
+      openDrive.target = "_blank";
+      openDrive.rel = "noopener noreferrer";
+      openDrive.textContent = "BUKA DRIVE ↗";
+
+      actions.append(download, openDrive);
+      row.append(copy, actions);
     } else {
       row.append(copy);
     }
@@ -423,13 +440,21 @@ function openDetail(game) {
   const links = $("detailDriveLinks");
   links.replaceChildren();
   if (mainFile) {
-    const link = document.createElement("a");
-    link.className = "detail-drive-link primary";
-    link.href = mainFile.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "BUKA FILE DI GOOGLE DRIVE ↗";
-    links.append(link);
+    const download = document.createElement("a");
+    download.className = "detail-drive-link primary download-primary";
+    download.href = driveDownloadUrl(mainFile);
+    download.target = "_blank";
+    download.rel = "noopener noreferrer";
+    download.textContent = "↓ UNDUH SEKARANG";
+
+    const openDrive = document.createElement("a");
+    openDrive.className = "detail-drive-link drive-secondary";
+    openDrive.href = mainFile.url;
+    openDrive.target = "_blank";
+    openDrive.rel = "noopener noreferrer";
+    openDrive.textContent = "BUKA DI DRIVE ↗";
+
+    links.append(download, openDrive);
   }
 
   const images = driveInfos(game.imageDriveUrl);
