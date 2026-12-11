@@ -1,80 +1,80 @@
-# Minecraft Patch — Panduan pemasangan
+# Driver Download — Panduan 2.0
 
-Website ini menggunakan HTML, CSS, dan JavaScript biasa. Tidak ada framework frontend. Semua file publik berada di root repository agar bisa disajikan oleh GitHub Pages.
+## Arsitektur
+- `index.html`: homepage, detail aplikasi, dialog ulasan, formulir bertahap, dan pengaturan.
+- `js/app-v2.js`: Firebase Authentication, katalog, publikasi, rilis, komentar, dan pengaturan.
+- `css/v2.css`: gaya formulir bertahap, status proses, versi, tema terang, dan reduced-motion.
+- `firestore.rules`: aturan baca/tulis dengan kepemilikan konten.
 
-## Isi website
+Website menggunakan Firebase Web SDK 10.14.1. File APK, ikon, dan gambar tidak diunggah ke Firebase; file tetap disimpan di Google Drive, sedangkan Firestore menyimpan metadata serta URL-nya.
 
-- `index.html`: halaman awal dan tombol **UNDUH MINECRAFT PATCH**.
-- `minecraft.html`: artwork, panel detail liquid-glass, tombol Google Drive, rating, dan komentar.
-- `css/styles.css`: tampilan responsif, animasi ringan, dan dukungan reduced-motion.
-- `js/config.js`: URL Google Drive dan URL backend publik.
-- `js/main.js`: interaksi halaman awal.
-- `js/minecraft.js`: dialog, redirect Drive, rating, dan komentar.
-- `worker/`: backend komentar Cloudflare Worker.
+## Wajib dilakukan di Firebase Console
+Kode website tidak dapat mengaktifkan provider atau menerbitkan Firestore Rules pada proyek Firebase milik pengguna. Lakukan langkah berikut:
 
-## Link Google Drive
+1. Buka Firebase Console → Authentication → Sign-in method.
+2. Aktifkan provider **Anonymous**.
+3. Buka Authentication → Settings → Authorized domains dan pastikan `linuxdev-commants.github.io` tersedia.
+4. Buka Firestore Database → Rules.
+5. Ganti rules lama dengan isi file `firestore.rules` setelah meninjau isinya, lalu klik Publish.
 
-Website memakai link berbagi yang diberikan:
-https://drive.google.com/file/d/1FkyTTyPg881rIC90db9f-4jxf2dVyTTR/view?usp=drivesdk
+Jangan menambahkan rules baru sebagai blok tambahan tanpa memeriksa rules lama. Firestore menggabungkan izin dari semua blok `match` yang cocok; rules lama yang terlalu longgar dapat tetap membuka akses.
 
-Pastikan pengaturan berbagi file Drive mengizinkan pengunjung yang dituju untuk membukanya. Website hanya dapat membuka link; website tidak dapat memastikan unduhan selesai.
+## Model data
+### `game_catalog/{appId}`
+Menyimpan metadata aplikasi:
+- `name`, `category`, `description`
+- `iconDriveUrl`, `imageDriveUrl`
+- `apkDriveUrl`: tautan rilis aktif untuk kompatibilitas tampilan lama
+- `currentVersion`, `currentReleaseId`, `latestNotes`
+- `ownerUid`, `schemaVersion`, `createdAt`, `updatedAt`
 
-## Aktifkan GitHub Pages
+### `game_catalog/{appId}/releases/{releaseId}`
+Setiap rilis menyimpan:
+- `version`
+- `apkDriveUrl`
+- `notes`
+- `ownerUid`, `status`, `createdAt`
 
-1. Buka repository `LinuxDev-commants/drive-download`.
-2. Masuk ke **Settings → Pages**.
-3. Pilih **Deploy from a branch**.
-4. Pilih branch `main`, folder `/(root)`, lalu simpan.
-5. Tunggu GitHub menyelesaikan deployment. URL Pages untuk repository ini seharusnya:
-   https://linuxdev-commants.github.io/drive-download/
+Menambah versi baru membuat dokumen rilis baru, lalu memperbarui pointer versi aktif pada dokumen aplikasi. Riwayat versi lama tetap disimpan.
 
-Jika memakai URL Pages lain atau domain sendiri, gunakan origin domain tersebut pada konfigurasi Worker (hanya origin, tanpa path).
+### Ulasan
+- Ulasan aplikasi baru berada pada `game_catalog/{appId}/reviews/{reviewId}`.
+- Ulasan Minecraft lama tetap dibaca dari `minecraft_patch_reviews` agar data lama tidak hilang.
+- Ulasan baru mempunyai `ownerUid`; tombol edit/hapus hanya muncul bagi pemiliknya. Ulasan lama tanpa `ownerUid` tetap tampil tetapi tidak dapat diedit dari website.
 
-## Aktifkan komentar online
+## Alur publikasi
+1. Pengguna mengisi informasi.
+2. Pengguna mengisi nomor versi, link file Google Drive, dan catatan rilis.
+3. Pengguna melihat pratinjau.
+4. Saat terbitkan, website menampilkan **sedang diproses** dan membiarkan pengguna kembali menjelajah katalog.
+5. Data hanya disebut berhasil terbit setelah Promise penulisan Firestore selesai dengan konfirmasi server.
+6. Jika penulisan gagal, formulir tidak dihapus dan pengguna dapat mencoba lagi.
 
-Komentar tidak akan aktif hanya dengan mengunggah file website. Backend Cloudflare dan GitHub Discussions perlu dikonfigurasi terlebih dahulu.
+Tidak ada timer 12, 18, atau 20 detik yang mengganti status menjadi gagal. Firestore dapat membiarkan Promise penulisan tetap tertunda selama koneksi terputus; status tetap pending sampai server menjawab. Jangan memuat ulang halaman ketika proses masih berjalan karena status pekerjaan di antarmuka belum disimpan sebagai antrean pemulihan lintas sesi.
 
-### 1. Buat GitHub Discussion
+Katalog dan ulasan memakai snapshot dengan `includeMetadataChanges` dan menyembunyikan dokumen yang masih memiliki `hasPendingWrites`, sehingga data lokal yang belum dikonfirmasi tidak langsung ditampilkan sebagai konten publik.
 
-1. Di repository, buka **Settings → General → Features** dan aktifkan **Discussions**.
-2. Buka tab **Discussions** dan buat satu diskusi untuk menampung komentar.
-3. Catat nomor diskusinya dari URL diskusi, misalnya bagian `/discussions/3` berarti nomor `3`.
+## Pengaturan
+- Bahasa antarmuka dasar: Indonesia / English.
+- Tema: gelap / terang.
+- Pengurangan animasi.
+- Tombol terjemahan membuka Google Translate dengan teks deskripsi asli dan bahasa tujuan yang dipilih. Penerjemahan otomatis di dalam website belum tersedia karena belum ada API/provider yang dikonfigurasi.
 
-### 2. Siapkan Cloudflare Worker
+## Keamanan dan batasan
+- Identitas anonim Firebase dibuat otomatis ketika halaman dibuka. Identitas ini bukan akun permanen; menghapus data browser dapat membuat pengguna kehilangan kemampuan mengelola konten lama.
+- Rules membatasi edit/hapus berdasarkan `ownerUid`.
+- Pengunjung tetap dapat membaca katalog dan ulasan publik.
+- Anonymous Authentication tidak menggantikan sistem moderasi atau rate limit. Untuk publikasi publik berskala besar, tambahkan Firebase App Check, pembatasan laju, dan mekanisme moderasi sebelum mengizinkan kontribusi bebas.
+- Link Google Drive hanya divalidasi dari format dan domain; website tidak dapat menjamin file benar-benar ada atau bisa diakses. Setel file Drive ke akses yang sesuai.
+- Status "berhasil" berarti Firestore menerima penyimpanan metadata. Status tersebut tidak berarti file APK berhasil diunduh atau dipasang oleh pengunjung.
 
-Dari folder `worker` pada komputer atau lingkungan yang memiliki Node.js:
-
-```bash
-npm install
-npx wrangler login
-npx wrangler secret put GITHUB_TOKEN
-npx wrangler deploy
-```
-
-Masukkan token saat prompt rahasia Wrangler muncul. Jangan menaruh token di HTML, JavaScript, file konfigurasi publik, atau chat.
-
-Sebelum deploy, edit `worker/wrangler.toml`:
-- `GITHUB_DISCUSSION_NUMBER`: ganti nilai kosong dengan nomor Discussion yang benar.
-- `ALLOWED_ORIGIN`: gunakan origin GitHub Pages, yaitu `https://linuxdev-commants.github.io` untuk alamat Pages di atas. Jangan tambahkan `/drive-download/`.
-
-Token harus memiliki akses yang diperlukan untuk membaca repository Discussions dan membuat komentar. Jika GitHub menolak permintaan GraphQL, periksa jenis token dan izin Discussions pada akun/repository.
-
-### 3. Sambungkan frontend
-
-Setelah deploy, salin alamat Worker, misalnya `https://nama-worker.nama-akun.workers.dev`. Buka `js/config.js` dan isi `commentsApiBaseUrl` dengan alamat tersebut tanpa garis miring terakhir. Commit perubahan.
-
-### 4. Uji
-
-- Buka halaman `minecraft.html`.
-- Buka detail dan klik tombol Google Drive.
-- Pastikan tab Drive terbuka.
-- Area rating dan komentar akan muncul setelah tombol diklik.
-- Kirim komentar uji, lalu refresh daftar komentar.
-- Pastikan komentar yang sama terlihat di GitHub Discussions.
-
-## Batasan yang perlu diketahui
-
-- Saat `commentsApiBaseUrl` masih kosong, komentar online sengaja dinonaktifkan. Rating belum disimpan ke server.
-- Komentar yang dikirim tampil atas nama akun GitHub yang dipakai token Worker; website ini belum menyediakan akun/login pengunjung.
-- Backend membatasi ukuran dan panjang komentar, memeriksa origin, dan tidak pernah mengirim token ke browser. Untuk situs publik yang ramai, tambahkan rate limiting atau CAPTCHA di Cloudflare.
-- Tampilan “link dibuka” hanya menandakan tombol telah ditekan. Browser/Google Drive yang menangani unduhan; website tidak menerima status selesai/gagal dari Drive.
+## Pengujian sebelum dipakai
+1. Pastikan katalog lama masih terbaca.
+2. Aktifkan Anonymous Auth dan publish Rules.
+3. Buat item uji dengan versi, link Drive, dan catatan rilis.
+4. Pastikan status berubah dari sedang diproses menjadi berhasil hanya setelah server mengonfirmasi.
+5. Refresh halaman dan cek item/versi.
+6. Tambah versi baru; pastikan versi lama tetap ada di riwayat.
+7. Uji edit/hapus dengan identitas pemilik.
+8. Buka dari browser/perangkat lain; pastikan kontrol edit tidak muncul.
+9. Kirim ulasan, lalu uji edit/hapus ulasan milik sendiri.

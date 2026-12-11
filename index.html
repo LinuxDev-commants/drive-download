@@ -219,12 +219,20 @@ footer{background:#07111c;border-color:#9cecff25}
 @media(max-width:650px){.section-head{align-items:center;gap:8px}.add-game-trigger{padding:9px 11px;font-size:8px}.add-game-trigger b{font-size:16px}.add-game-modal{padding:18px;border-radius:18px}.modal-head h2{font-size:24px}.detail-drive-links{gap:7px}.detail-drive-link{font-size:9px;padding:11px 13px}.tile-meta{padding:0 10px 2px}}@media(prefers-reduced-motion:reduce){.splash-screen *,.upload-progress-track span{animation:none!important}}
 </style>
 <style>.tile-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}.detail-cta{flex:none;border:1px solid #8df7e577;background:#8df7e51a;color:#c7ff70;border-radius:999px;padding:7px 10px;font-size:8px;font-weight:950;letter-spacing:.08em}.tile:focus-visible{outline:2px solid #8df7e5;outline-offset:4px}.tile{cursor:pointer}</style>
+  <link rel="stylesheet" href="css/v2.css">
 </head>
 <body>
 <header><a class="brand" href="#"><span class="brand-icon" aria-hidden="true">⬇</span><span>DRIVER DOWNLOAD</span></a><label class="search"><span aria-hidden="true">🔍</span><input id="search" type="search" placeholder="Cari file..." autocomplete="off"></label></header>
 <main id="home">
 <section class="intro"><p class="eyebrow">WELCOME TO YOUR DOWNLOAD HUB</p><h1 id="title">DRIVER<br><span>DOWNLOAD.</span></h1><p class="sub">Pilih file, lihat detailnya, lalu buka sumber unduhan dengan jelas.</p></section>
-<div class="section-head"><div><h2>KOLEKSI GAME & APLIKASI</h2><span id="count">MEMUAT KATALOG…</span></div><button class="add-game-trigger" id="openAddGame" type="button"><b>＋</b> TAMBAH GAME</button></div>
+<div class="section-head">
+  <div><h2>KOLEKSI GAME & APLIKASI</h2><span id="count">MEMUAT KATALOG…</span></div>
+  <div class="section-actions">
+    <button id="openSettings" type="button">PENGATURAN</button>
+    <button class="add-game-trigger" id="openAddGame" type="button">＋ TAMBAH APLIKASI / FILE</button>
+  </div>
+</div>
+<span id="accountStatus">MENYIAPKAN IDENTITAS PENGUNJUNG…</span>
 <section class="grid" id="catalog">
 <div class="tile" data-name="minecraft patch" id="minecraftTile" role="button" tabindex="0" aria-label="Detail Minecraft Patch">
 <div class="tile-art app-art"><img class="tile-background" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20540%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2352c8ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d7f7ff%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22960%22%20height%3D%22540%22%20fill%3D%22url(%23s)%22%2F%3E%3Ccircle%20cx%3D%22760%22%20cy%3D%22105%22%20r%3D%2255%22%20fill%3D%22%23fff2a8%22%2F%3E%3Cpath%20d%3D%22M0%20300h960v240H0z%22%20fill%3D%22%2369b84d%22%2F%3E%3Cpath%20d%3D%22M0%20360h960v180H0z%22%20fill%3D%22%23398b3f%22%2F%3E%3Cpath%20d%3D%22M0%20260h180v80H0zm180-50h160v130H180zm510%2010h270v110H690z%22%20fill%3D%22%235b9e4a%22%2F%3E%3Cpath%20d%3D%22M80%20300h70v-90h-70zm30-130h110v120H110z%22%20fill%3D%22%232f7845%22%2F%3E%3Cpath%20d%3D%22M120%20120h95v80h-95z%22%20fill%3D%22%233e9d52%22%2F%3E%3Cpath%20d%3D%22M430%20260h110v110H430z%22%20fill%3D%22%238d6545%22%2F%3E%3Cpath%20d%3D%22M410%20230h150v40H410z%22%20fill%3D%22%23a8794c%22%2F%3E%3Cpath%20d%3D%22M430%20370h110v170H430z%22%20fill%3D%22%236e4934%22%2F%3E%3Cpath%20d%3D%22M600%20330h100v100H600z%22%20fill%3D%22%238a6548%22%2F%3E%3Cpath%20d%3D%22M600%20300h100v35H600z%22%20fill%3D%22%23a77a50%22%2F%3E%3Cpath%20d%3D%22M720%20390h240v150H720z%22%20fill%3D%22%23286d39%22%2F%3E%3Cpath%20d%3D%22M760%20350h160v50H760z%22%20fill%3D%22%234c9d45%22%2F%3E%3Cpath%20d%3D%22M250%20400h70v70h-70zm-30%2070h130v70H220z%22%20fill%3D%22%23b4d96c%22%2F%3E%3Cpath%20d%3D%22M0%20500h960v40H0z%22%20fill%3D%22%23245b35%22%2F%3E%3C%2Fsvg%3E" alt="Ilustrasi dunia blok Minecraft"><span class="app-icon" aria-hidden="true">M</span><span class="tag">APLIKASI ANDROID</span></div>
@@ -240,7 +248,16 @@ footer{background:#07111c;border-color:#9cecff25}
 <div class="detail-main">
 <div class="detail-hero">
 <a class="minecraft-logo" id="detailIconLink" href="#" target="_blank" rel="noopener" aria-label="Buka file aplikasi di Google Drive"><div class="block-logo" id="detailIconFallback"></div><img id="detailIconImage" alt="Ikon aplikasi" hidden></a>
-<div class="detail-copy"><p class="eyebrow" id="detailCategory">ANDROID APP</p><h2 id="detailName">MINECRAFT<br><span style="color:var(--mint)">PATCH</span></h2><p id="detailDescription">Pilih sumber file melalui Google Drive. Tidak ada pemasangan otomatis.</p><div class="detail-drive-links" id="detailDriveLinks"></div><span class="status" id="status" aria-live="polite"></span></div>
+<div class="detail-copy"><p class="eyebrow" id="detailCategory">ANDROID APP</p><h2 id="detailName">MINECRAFT<br><span style="color:var(--mint)">PATCH</span></h2><p id="detailDescription">Pilih sumber file melalui Google Drive. Tidak ada pemasangan otomatis.</p><div class="detail-drive-links" id="detailDriveLinks"></div>
+<div class="owner-actions" id="ownerActions" hidden>
+  <button type="button" id="editGameButton">EDIT INFORMASI</button>
+  <button type="button" id="newReleaseButton">＋ TAMBAH VERSI</button>
+  <button type="button" id="deleteGameButton">HAPUS APLIKASI</button>
+</div>
+<div class="release-info" id="releaseInfo">VERSI: BELUM DITENTUKAN</div>
+<div class="release-history" id="releaseHistory"></div>
+<button class="detail-translate" type="button" id="translateDescription">TERJEMAHKAN DESKRIPSI ↗</button>
+<span class="status" id="status" aria-live="polite"></span></div>
 </div>
 <div class="preview-head"><h3>IMAGE PREVIEW</h3><span>KETUK GAMBAR UNTUK MEMPERBESAR</span></div>
 <div class="previews" id="detailPreviews">
@@ -283,31 +300,120 @@ footer{background:#07111c;border-color:#9cecff25}
   <button id="skipSplash" type="button">LEWATI</button>
 </div>
 <div class="modal-backdrop" id="addGameModal" aria-hidden="true">
-  <section class="add-game-modal" role="dialog" aria-modal="true" aria-labelledby="addGameTitle">
-    <div class="modal-head"><div><p class="eyebrow">CATALOG MANAGER</p><h2 id="addGameTitle">Tambah game</h2></div><button type="button" class="modal-close" id="closeAddGame" aria-label="Tutup">×</button></div>
-    <p class="modal-hint">Masukkan link Google Drive. Sistem memeriksa format dan domain link sebelum menyimpan.</p>
-    <form id="addGameForm">
-      <label for="gameName">Nama game / aplikasi</label><input id="gameName" maxlength="60" required placeholder="Contoh: Minecraft Patch">
-      <label for="gameCategory">Kategori</label><select id="gameCategory"><option>Game Android</option><option>Aplikasi Android</option><option>Game PC</option><option>Mod / Add-on</option><option>Lainnya</option></select>
-      <label for="gameDescription">Deskripsi singkat</label><textarea id="gameDescription" maxlength="300" rows="3" placeholder="Versi, fitur, atau keterangan file…"></textarea>
-      <label for="gameApkUrl">Link file utama / APK <b>WAJIB</b></label><input id="gameApkUrl" type="url" required placeholder="https://drive.google.com/file/d/…/view">
-      <div class="link-check" id="apkLinkCheck">Menunggu link Google Drive…</div>
-      <label for="gameIconUrl">Link ikon aplikasi (opsional)</label><input id="gameIconUrl" type="url" placeholder="Link gambar ikon di Google Drive">
-      <div class="link-check" id="iconLinkCheck">Opsional — harus berupa link Google Drive.</div>
-      <label for="gameImageUrl">Link gambar / screenshot game (bisa banyak)</label><textarea id="gameImageUrl" rows="3" placeholder="Tempel link Google Drive gambar. Satu link per baris."></textarea><div class="link-check">Bisa masukkan beberapa link, satu link setiap baris.</div>
-      <div class="link-check" id="imageLinkCheck">Opsional — harus berupa link Google Drive.</div>
-      <button class="save-game-button" id="saveGameButton" type="submit"><span class="save-button-text">SIMPAN KE FIREBASE</span><span class="save-spinner"></span></button>
+  <section class="add-game-modal" role="dialog" aria-modal="true" aria-labelledby="wizardTitle">
+    <div class="modal-head">
+      <div><p class="eyebrow">CATALOG MANAGER · MULTI-STEP</p><h2 id="wizardTitle">Buat aplikasi atau file</h2></div>
+      <button type="button" class="modal-close" id="closeAddGame" aria-label="Tutup">×</button>
+    </div>
+    <p class="modal-hint" id="wizardIntro">Isi informasi, tambahkan versi dan link, lalu tinjau sebelum diterbitkan.</p>
+    <div class="wizard-progress">
+      <div class="wizard-step-indicator" data-step="1">01 · INFO</div>
+      <div class="wizard-step-indicator" data-step="2">02 · VERSI</div>
+      <div class="wizard-step-indicator" data-step="3">03 · PRATINJAU</div>
+    </div>
+    <form id="addGameForm" novalidate>
+      <section class="wizard-panel" data-panel="1">
+        <h3 id="wizardPanel1Title">Informasi aplikasi</h3>
+        <div class="wizard-fields">
+          <div class="wizard-field full">
+            <label for="wizardName">Nama aplikasi / file</label>
+            <input id="wizardName" maxlength="60" placeholder="Contoh: Minecraft Patch" autocomplete="off">
+          </div>
+          <div class="wizard-field full">
+            <label for="wizardCategory">Kategori</label>
+            <select id="wizardCategory">
+              <option>Game Android</option><option>Aplikasi Android</option><option>Game PC</option><option>Mod / Add-on</option><option>Lainnya</option>
+            </select>
+          </div>
+          <div class="wizard-field full">
+            <label for="wizardDescription">Deskripsi</label>
+            <textarea id="wizardDescription" maxlength="300" rows="4" placeholder="Jelaskan fungsi dan informasi penting file."></textarea>
+            <span class="wizard-help">Maksimal 300 karakter. Deskripsi asli tetap disimpan.</span>
+          </div>
+          <div class="wizard-field">
+            <label for="wizardIconUrl">Link ikon (opsional)</label>
+            <input id="wizardIconUrl" type="url" placeholder="Link gambar ikon Google Drive">
+          </div>
+          <div class="wizard-field">
+            <label for="wizardImages">Link gambar / screenshot</label>
+            <textarea id="wizardImages" rows="3" placeholder="Satu link Google Drive per baris"></textarea>
+          </div>
+        </div>
+      </section>
+      <section class="wizard-panel" data-panel="2" hidden>
+        <h3 id="wizardPanel2Title">Versi dan file awal</h3>
+        <div class="wizard-fields">
+          <div class="wizard-field">
+            <label for="wizardVersion">Nomor versi</label>
+            <input id="wizardVersion" maxlength="40" placeholder="Contoh: 1.21.130">
+            <span class="wizard-help">Nomor versi bisa diedit saat membuat rilis berikutnya.</span>
+          </div>
+          <div class="wizard-field">
+            <label for="wizardFileUrl">Link file utama / APK</label>
+            <input id="wizardFileUrl" type="url" placeholder="https://drive.google.com/file/d/.../view">
+          </div>
+          <div class="wizard-field full">
+            <label for="wizardReleaseNotes">Catatan pembaruan</label>
+            <textarea id="wizardReleaseNotes" maxlength="1000" rows="4" placeholder="Apa yang berubah pada versi ini?"></textarea>
+          </div>
+        </div>
+      </section>
+      <section class="wizard-panel" data-panel="3" hidden>
+        <h3>Pratinjau sebelum diterbitkan</h3>
+        <div class="wizard-preview">
+          <div class="wizard-preview-category" id="wizardPreviewCategory">KATEGORI</div>
+          <p class="wizard-preview-name" id="wizardPreviewName">Nama aplikasi</p>
+          <div class="wizard-preview-row"><small>VERSI</small><span id="wizardPreviewVersion">Versi belum dipilih</span></div>
+          <div class="wizard-preview-row"><small>FILE UTAMA</small><span id="wizardPreviewFile">Link file belum diisi</span></div>
+          <div class="wizard-preview-row"><small>CATATAN PEMBARUAN</small><span id="wizardPreviewNotes">Belum ada catatan pembaruan.</span></div>
+        </div>
+        <p class="wizard-help">Setelah tombol terbitkan ditekan, data tidak muncul ke publik sebelum Firebase mengonfirmasi penyimpanannya.</p>
+      </section>
+      <div class="wizard-actions">
+        <button type="button" id="wizardCancel">TUTUP</button>
+        <button type="button" id="wizardPrev" hidden>← SEBELUMNYA</button>
+        <button type="button" id="wizardNext">LANJUT →</button>
+        <button type="button" id="wizardPublish" hidden>TERBITKAN KE PUBLIK</button>
+      </div>
       <div class="save-status" id="saveGameStatus" role="status" aria-live="polite"></div>
-      <div class="upload-progress" id="uploadProgress" hidden><div class="upload-progress-track"><span></span></div><b id="uploadProgressText">MENGIRIM DATA…</b></div>
-      <p class="modal-footnote">File tetap disimpan di Google Drive. Firebase menyimpan nama, deskripsi, dan tautan — bukan mengunggah file APK/gambar itu sendiri.</p>
     </form>
   </section>
 </div>
+
+<div class="modal-backdrop" id="settingsModal" aria-hidden="true">
+  <section class="add-game-modal settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-head">
+      <div><p class="eyebrow">PREFERENCES</p><h2 id="settingsTitle">Pengaturan website</h2></div>
+      <button type="button" class="modal-close" id="closeSettings" aria-label="Tutup">×</button>
+    </div>
+    <div class="settings-grid">
+      <div class="settings-field">
+        <label for="settingLanguage">Bahasa antarmuka</label>
+        <select id="settingLanguage"><option value="id">Bahasa Indonesia</option><option value="en">English</option></select>
+      </div>
+      <div class="settings-field">
+        <label for="settingTheme">Tema</label>
+        <select id="settingTheme"><option value="dark">Gelap</option><option value="light">Terang</option></select>
+      </div>
+      <div class="settings-field">
+        <label for="settingTargetLanguage">Bahasa tujuan terjemahan</label>
+        <select id="settingTargetLanguage"><option value="id">Indonesia</option><option value="en">English</option></select>
+      </div>
+      <label class="settings-check"><input id="settingMotion" type="checkbox"> Kurangi animasi</label>
+      <p class="settings-note">Pilihan disimpan di perangkat ini. Tombol terjemahan membuka Google Translate dengan deskripsi asli; terjemahan otomatis langsung di dalam website belum diaktifkan karena belum ada penyedia/API terjemahan yang dikonfigurasi.</p>
+      <p class="settings-note">Akun kontribusi memakai identitas anonim Firebase. Pengaturan Anonymous Authentication dan Firestore Rules perlu diaktifkan di konsol Firebase.</p>
+    </div>
+    <button type="button" class="settings-done" id="settingsDone">SELESAI</button>
+  </section>
+</div>
+
+<div class="task-tray" id="taskTray" aria-live="polite" aria-atomic="false" hidden></div>
 <div class="viewer" id="viewer"><button id="closeViewer">Tutup ✕</button><img id="viewerImage" alt="Preview gambar diperbesar"></div><div id="globalToast" role="status" aria-live="polite"></div>
 <footer><span>DRIVER DOWNLOAD / MINECRAFT PATCH</span><span>PERSONAL FILE HUB · 2026</span></footer>
 <script>
-/* Fallback click path: the built-in Minecraft detail remains reachable even if Firebase's module cannot load. */
+/* Fallback click path: active only if the main module fails to load. */
 (function(){
+ if(window.__DRIVER_CATALOG_READY__)return;
  const catalog=document.getElementById("catalog");
  if(!catalog)return;
  const drive="https://drive.google.com/file/d/1FkyTTyPg881rIC90db9f-4jxf2dVyTTR/view?usp=drivesdk";
@@ -336,154 +442,5 @@ footer{background:#07111c;border-color:#9cecff25}
  });
 })();
 </script>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getFirestore, collection, query, orderBy, onSnapshot, addDoc, serverTimestamp, getDocs } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-const firebaseConfig={apiKey:"AIzaSyCQ_u2w88Umtxzzo3WYxUgQz2-Nh0a5LqI",authDomain:"drive-download-da678.firebaseapp.com",projectId:"drive-download-da678",storageBucket:"drive-download-da678.firebasestorage.app",messagingSenderId:"463643669733",appId:"1:463643669733:web:58e130d1cc01d3723a900c",measurementId:"G-JB57GWDJJ12"};
-const app=initializeApp(firebaseConfig);
-const db=getFirestore(app);
-const $=id=>document.getElementById(id);
-const DEFAULT_ART="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20540%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2352c8ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d7f7ff%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22960%22%20height%3D%22540%22%20fill%3D%22url(%23s)%22%2F%3E%3Ccircle%20cx%3D%22760%22%20cy%3D%22105%22%20r%3D%2255%22%20fill%3D%22%23fff2a8%22%2F%3E%3Cpath%20d%3D%22M0%20300h960v240H0z%22%20fill%3D%22%2369b84d%22%2F%3E%3Cpath%20d%3D%22M0%20360h960v180H0z%22%20fill%3D%22%23398b3f%22%2F%3E%3Cpath%20d%3D%22M0%20260h180v80H0zm180-50h160v130H180zm510%2010h270v110H690z%22%20fill%3D%22%235b9e4a%22%2F%3E%3Cpath%20d%3D%22M80%20300h70v-90h-70zm30-130h110v120H110z%22%20fill%3D%22%232f7845%22%2F%3E%3Cpath%20d%3D%22M120%20120h95v80h-95z%22%20fill%3D%22%233e9d52%22%2F%3E%3Cpath%20d%3D%22M430%20260h110v110H430z%22%20fill%3D%22%238d6545%22%2F%3E%3Cpath%20d%3D%22M410%20230h150v40H410z%22%20fill%3D%22%23a8794c%22%2F%3E%3Cpath%20d%3D%22M430%20370h110v170H430z%22%20fill%3D%22%236e4934%22%2F%3E%3Cpath%20d%3D%22M600%20330h100v100H600z%22%20fill%3D%22%238a6548%22%2F%3E%3Cpath%20d%3D%22M600%20300h100v35H600z%22%20fill%3D%22%23a77a50%22%2F%3E%3Cpath%20d%3D%22M720%20390h240v150H720z%22%20fill%3D%22%23286d39%22%2F%3E%3Cpath%20d%3D%22M760%20350h160v50H760z%22%20fill%3D%22%234c9d45%22%2F%3E%3Cpath%20d%3D%22M250%20400h70v70h-70zm-30%2070h130v70H220z%22%20fill%3D%22%23b4d96c%22%2F%3E%3Cpath%20d%3D%22M0%20500h960v40H0z%22%20fill%3D%22%23245b35%22%2F%3E%3C%2Fsvg%3E";
-const DEFAULT_GAME={id:"default-minecraft-patch",name:"Minecraft Patch",category:"Game Android",description:"Minecraft Patch untuk Android. Buka sumber file melalui Google Drive. File tidak dipasang otomatis.",apkDriveUrl:"https://drive.google.com/file/d/1FkyTTyPg881rIC90db9f-4jxf2dVyTTR/view?usp=drivesdk",iconDriveUrl:"",imageDriveUrl:"",local:true};
-let games=[DEFAULT_GAME],activeGame=DEFAULT_GAME,unsubscribeCatalog=null;
-
-function driveInfo(value){
-  try{
-    const u=new URL(String(value||"").trim());
-    if(!["drive.google.com","drive.usercontent.google.com"].includes(u.hostname.toLowerCase()))return null;
-    const parts=u.pathname.split("/");
-    let id=u.searchParams.get("id");if(!id){const dIndex=parts.indexOf("d"),folderIndex=parts.indexOf("folders");if(dIndex>=0)id=parts[dIndex+1];else if(folderIndex>=0)id=parts[folderIndex+1];}
-    if(!id||id.length<10)return null;
-    return {id:id,url:u.href,preview:"https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz=w1200"};
-  }catch(e){return null}
-}
-function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function getDriveInfos(value){return String(value||"").split(/[\n,]+/).map(x=>driveInfo(x.trim())).filter(Boolean);}
-function showToast(message,isError=false){const el=$("globalToast");if(!el)return;el.textContent=message;el.className=isError?"show error":"show";window.clearTimeout(showToast.timer);showToast.timer=window.setTimeout(()=>{el.className="";},5200);}
-function openDrive(url){const info=driveInfo(url);if(!info)return;window.open(info.url,"_blank","noopener,noreferrer");}
-function renderCatalog(){
-  const root=$("catalog");root.replaceChildren();
-  const q=$("search").value.trim().toLowerCase();
-  const shown=games.filter(g=>(g.name+" "+g.category).toLowerCase().includes(q));
-  $("count").textContent=shown.length+" ITEM"+(shown.length===1?"":"S")+" TERSEDIA";
-  if(!shown.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Game tidak ditemukan. Coba kata kunci lain.";root.append(empty);return;}
-  shown.forEach(g=>{
-    const card=document.createElement("article");card.className="tile";card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label","Detail "+g.name);
-    const artInfos=getDriveInfos(g.imageDriveUrl);const artInfo=artInfos[0]||null;const iconInfo=driveInfo(g.iconDriveUrl);
-    const artSrc=artInfo?artInfo.preview:DEFAULT_ART;
-    const iconMarkup=iconInfo?'<img src="'+escapeHtml(iconInfo.preview)+'" alt="Ikon '+escapeHtml(g.name)+'" onerror="this.style.display=\'none\';this.parentElement.textContent=\''+escapeHtml(g.name.slice(0,1).toUpperCase())+'\'">':escapeHtml(g.name.slice(0,1).toUpperCase());
-    card.innerHTML='<div class="tile-art app-art"><img class="tile-background" src="'+escapeHtml(artSrc)+'" alt="Gambar '+escapeHtml(g.name)+'" onerror="this.src=\''+DEFAULT_ART+'\'"><span class="app-icon app-icon-fallback">'+iconMarkup+'</span><span class="tag">'+escapeHtml(g.category.toUpperCase())+'</span></div><div class="tile-info"><div><strong>'+escapeHtml(g.name)+'</strong><small>File tersimpan di Google Drive</small></div><span class="open-arrow">DETAIL ↗</span></div><div class="tile-meta">GOOGLE DRIVE · ANDROID / GAME <span class="detail-cta">LIHAT DETAIL ↗</span></div>';
-    card.addEventListener("click",()=>openDetail(g));card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openDetail(g);}});
-    const icon=card.querySelector(".app-icon");icon.setAttribute("aria-label","Buka detail "+g.name);icon.style.cursor="pointer";
-    const cover=card.querySelector(".tile-background");cover.style.pointerEvents="none";
-    root.append(card);
-  });
-}
-function openDetail(g){
-  activeGame=g;$("detail").classList.add("active");$("detail").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
-  $("detailKicker").textContent=g.category.toUpperCase()+" / FILE DETAIL";
-  $("detailName").textContent=g.name;
-  $("detailDescription").textContent=g.description||"Buka sumber file melalui Google Drive. File tidak dipasang otomatis.";
-  $("detailIconLink").href=driveInfo(g.apkDriveUrl)?.url||"#";
-  const iconInfo=driveInfo(g.iconDriveUrl);
-  $("detailIconImage").hidden=!iconInfo;$("detailIconFallback").hidden=!!iconInfo;
-  if(iconInfo){$("detailIconImage").src=iconInfo.preview;$("detailIconImage").onerror=()=>{$("detailIconImage").hidden=true;$("detailIconFallback").hidden=false;};}
-  else $("detailIconFallback").textContent=(g.name||"G").slice(0,1).toUpperCase();
-  const links=$("detailDriveLinks");links.replaceChildren();
-  const apk=document.createElement("a");apk.className="detail-drive-link primary";apk.href=driveInfo(g.apkDriveUrl)?.url||"#";apk.target="_blank";apk.rel="noopener noreferrer";apk.textContent="BUKA FILE DI GOOGLE DRIVE ↗";links.append(apk);
-  if(driveInfo(g.imageDriveUrl)){const img=document.createElement("a");img.className="detail-drive-link";img.href=driveInfo(g.imageDriveUrl).url;img.target="_blank";img.rel="noopener noreferrer";img.textContent="BUKA GAMBAR DI DRIVE ↗";links.append(img);}
-  if(driveInfo(g.iconDriveUrl)){const ico=document.createElement("a");ico.className="detail-drive-link";ico.href=driveInfo(g.iconDriveUrl).url;ico.target="_blank";ico.rel="noopener noreferrer";ico.textContent="BUKA IKON DI DRIVE ↗";links.append(ico);}
-  $("status").textContent="File dibuka melalui Google Drive; tidak ada instalasi otomatis.";
-  const previews=$("detailPreviews");previews.replaceChildren();
-  const imageInfos=getDriveInfos(g.imageDriveUrl);if(imageInfos.length){imageInfos.forEach((info,index)=>{const p=document.createElement("a");p.className="preview";p.href=info.url;p.target="_blank";p.rel="noopener noreferrer";p.innerHTML='<img loading="lazy" src="'+escapeHtml(info.preview)+'" alt="Preview '+escapeHtml(g.name)+' '+(index+1)+'" onerror="this.onerror=null;this.src=\'https://drive.google.com/uc?export=view&id='+encodeURIComponent(info.id)+'\'"><span>GAMBAR '+(index+1)+' / BUKA DRIVE</span>';previews.append(p);});}
-  else{const p=document.createElement("div");p.className="preview";p.innerHTML='<img src="'+DEFAULT_ART+'" alt="Ilustrasi game"><span>GAME / APP PREVIEW</span>';previews.append(p);}
-  $("appReviews").hidden=false;
-}
-function closeDetail(){$("detail").classList.remove("active");$("detail").setAttribute("aria-hidden","true");document.body.style.overflow="";}
-$("back").addEventListener("click",closeDetail);
-$("search").addEventListener("input",renderCatalog);
-$("openAddGame").addEventListener("click",()=>{$("addGameModal").classList.add("active");$("addGameModal").setAttribute("aria-hidden","false");$("gameName").focus();});
-function closeAdd(){if($("saveGameButton").disabled)return;$("addGameModal").classList.remove("active");$("addGameModal").setAttribute("aria-hidden","true");}
-$("closeAddGame").addEventListener("click",closeAdd);
-$("addGameModal").addEventListener("click",e=>{if(e.target===$("addGameModal"))closeAdd();});
-$("skipSplash").addEventListener("click",()=> $("splashScreen").classList.add("done"));
-window.setTimeout(()=> $("splashScreen").classList.add("done"),2100);
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeAdd();closeDetail();}});
-function checkDriveInput(inputId,checkId,required){
-  const input=$(inputId),check=$(checkId);
-  const run=()=>{const value=input.value.trim();if(!value){check.textContent=required?"Link Google Drive wajib diisi.":"Opsional — bisa dikosongkan.";check.className="link-check";return !required;}const values=inputId==="gameImageUrl"?value.split(/[\n,]+/).map(x=>x.trim()).filter(Boolean):[value];const ok=values.every(x=>!!driveInfo(x));check.textContent=ok?"✓ "+values.length+" link Google Drive dikenali.":"✕ Ada link yang bukan Google Drive.";check.className="link-check "+(ok?"valid":"invalid");return ok;};
-  input.addEventListener("input",run);input.addEventListener("blur",run);return run;
-}
-const validateApk=checkDriveInput("gameApkUrl","apkLinkCheck",true);
-const validateIcon=checkDriveInput("gameIconUrl","iconLinkCheck",false);
-const validateImage=checkDriveInput("gameImageUrl","imageLinkCheck",false);
-function withTimeout(promise,ms){return Promise.race([promise,new Promise((_,reject)=>window.setTimeout(()=>reject(new Error("WAKTU HABIS — periksa koneksi dan coba muat ulang katalog.")),ms))]);}
-$("addGameForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const name=$("gameName").value.trim(),apk=$("gameApkUrl").value.trim(),icon=$("gameIconUrl").value.trim(),image=$("gameImageUrl").value.trim();
-  if(name.length<2){$("saveGameStatus").textContent="Nama game minimal 2 karakter.";$("saveGameStatus").className="save-status error";return;}
-  if(!validateApk()||!validateIcon()||!validateImage()){$("saveGameStatus").textContent="Periksa kembali link. Semua link yang diisi harus Google Drive.";$("saveGameStatus").className="save-status error";return;}
-  const btn=$("saveGameButton"),status=$("saveGameStatus"),progress=$("uploadProgress");
-  btn.disabled=true;btn.classList.add("busy");$("saveGameButton").querySelector(".save-button-text").textContent="MENGIRIM…";
-  status.textContent="Memvalidasi tautan dan menyiapkan data…";status.className="save-status";progress.hidden=false;$("uploadProgressText").textContent="MENGIRIM DATA KE FIREBASE…";
-  try{
-    const imageLinks=image.split(/[\n,]+/).map(x=>x.trim()).filter(Boolean);const data={name,category:$("gameCategory").value,description:$("gameDescription").value.trim(),apkDriveUrl:driveInfo(apk).url,iconDriveUrl:icon?driveInfo(icon).url:"",imageDriveUrl:imageLinks.map(x=>driveInfo(x)?.url).filter(Boolean).join("\n"),createdAt:serverTimestamp()};
-    status.textContent="Sedang dikirim di latar belakang. Kamu bisa lanjut memakai website.";showToast("Mengirim game ke katalog… proses berjalan di latar belakang.");
-    $("addGameModal").classList.remove("active");$("addGameModal").setAttribute("aria-hidden","true");
-    $("addGameForm").reset();validateApk();validateIcon();validateImage();
-    await withTimeout(addDoc(collection(db,"game_catalog"),data),20000);
-    status.textContent="✓ Game berhasil dikirim dan masuk katalog.";showToast("Game berhasil ditambahkan ke katalog.");
-  }catch(err){
-    console.error("Save game error:",err);
-    status.textContent=err.message&&err.message.includes("WAKTU HABIS")?err.message:(err.code==="permission-denied"?"DITOLAK FIRESTORE RULES — aturan game_catalog belum diizinkan.": "Gagal menyimpan. Periksa internet, Firebase, dan Firestore Rules.");
-    status.className="save-status error";showToast(status.textContent,true);
-  }finally{
-    btn.disabled=false;btn.classList.remove("busy");$("saveGameButton").querySelector(".save-button-text").textContent="SIMPAN KE FIREBASE";progress.hidden=true;
-  }
-});
-function startCatalog(){
-  const q=query(collection(db,"game_catalog"),orderBy("createdAt","desc"));
-  unsubscribeCatalog=onSnapshot(q,snap=>{
-    const saved=snap.docs.map(d=>({id:d.id,...d.data()}));
-    games=[DEFAULT_GAME,...saved];renderCatalog();
-  },err=>{
-    console.error("Catalog read error:",err);
-    $("count").textContent="FIREBASE BELUM TERHUBUNG";
-    games=[DEFAULT_GAME];renderCatalog();const notice=document.createElement("div");notice.className="empty";notice.textContent=err.code==="permission-denied"?"Firebase menolak akses koleksi game_catalog. Tambahkan Firestore Rules untuk katalog.":"Katalog Firebase belum termuat. Game bawaan tetap ditampilkan."; $("catalog").append(notice);
-  });
-}
-startCatalog();
-
-// Existing public review and rating feature, now with a bounded wait and a visible sending state.
-const reviewForm=$("appReviewForm"),reviewStatus=$("appReviewStatus"),reviewList=$("reviewItems"),reviewSend=$("appReviewSend"),stars=[...document.querySelectorAll("#reviewStarPick button")];
-let chosen=0;
-stars.forEach(b=>b.addEventListener("click",()=>{chosen=Number(b.dataset.star);stars.forEach(x=>x.classList.toggle("active",Number(x.dataset.star)<=chosen));}));
-function esc(v){return escapeHtml(v);}
-function renderReviews(items){
-  reviewList.replaceChildren();
-  if(!items.length){reviewList.innerHTML='<p class="review-muted">Belum ada ulasan. Jadilah yang pertama!</p>';}
-  items.forEach(x=>{const el=document.createElement("article");el.className="review-entry";el.innerHTML="<b>"+esc(x.name)+"</b><div class=\"review-stars\">"+("★".repeat(Math.max(0,Math.min(5,Number(x.rating)||0))))+("☆".repeat(5-Math.max(0,Math.min(5,Number(x.rating)||0))))+"</div><p>"+esc(x.text)+"</p>";reviewList.append(el);});
-  if(items.length){const avg=items.reduce((a,x)=>a+Number(x.rating||0),0)/items.length;$("reviewAverage").textContent=avg.toFixed(1);$("reviewAverageStars").textContent="★".repeat(Math.round(avg))+"☆".repeat(5-Math.round(avg));}
-  else{$("reviewAverage").textContent="—";$("reviewAverageStars").textContent="☆☆☆☆☆";}
-  $("reviewTotal").textContent=items.length+" ulasan";
-}
-async function loadReviews(){
-  try{const snap=await withTimeout(getDocs(query(collection(db,"minecraft_patch_reviews"),orderBy("createdAt","desc"))),12000);renderReviews(snap.docs.map(d=>d.data()));}
-  catch(err){console.error("Review load error:",err);$("reviewTotal").textContent=err.code==="permission-denied"?"Aturan Firestore menolak akses":"Gagal memuat ulasan";}
-}
-loadReviews();
-reviewForm.addEventListener("submit",async e=>{
-  e.preventDefault();const name=$("appReviewName").value.trim(),text=$("appReviewText").value.trim();
-  if(!chosen){reviewStatus.textContent="Pilih rating bintang dulu.";return;}
-  if(name.length<2||text.length<3){reviewStatus.textContent="Nama atau komentar terlalu singkat.";return;}
-  reviewSend.disabled=true;reviewSend.textContent="MENGIRIM…";reviewSend.classList.add("busy");reviewStatus.textContent="Mengirim ulasan ke Firebase…";
-  try{
-    await withTimeout(addDoc(collection(db,"minecraft_patch_reviews"),{name,text,rating:chosen,createdAt:serverTimestamp()}),18000);
-    reviewForm.reset();chosen=0;stars.forEach(x=>x.classList.remove("active"));reviewStatus.textContent="Ulasan berhasil disimpan.";
-    await loadReviews();
-  }catch(err){console.error(err);reviewStatus.textContent=err.code==="permission-denied"?"Ditolak Firestore Rules.":"Gagal mengirim atau waktu tunggu habis. Coba lagi.";}
-  finally{reviewSend.disabled=false;reviewSend.textContent="KIRIM ULASAN ↗";reviewSend.classList.remove("busy");}
-});
-</script>
+<script type="module" src="js/app-v2.js"></script>
 </body></html>
