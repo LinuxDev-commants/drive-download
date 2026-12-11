@@ -215,6 +215,7 @@ footer{background:#07111c;border-color:#9cecff25}
 @keyframes splashLoad{0%{transform:translateX(-120%)}100%{transform:translateX(390%)}}@keyframes coreFloat{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(-8px)}}@keyframes corePulse{0%{transform:scale(.92);opacity:.8}100%{transform:scale(1.28);opacity:0}}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes splashText{from{opacity:0;letter-spacing:.4em;transform:translateY(12px)}to{opacity:1;letter-spacing:.13em;transform:translateY(0)}}@keyframes uploadRun{0%{transform:translateX(-130%)}100%{transform:translateX(390%)}}
 @media(max-width:650px){.section-head{align-items:center;gap:8px}.add-game-trigger{padding:9px 11px;font-size:8px}.add-game-trigger b{font-size:16px}.add-game-modal{padding:18px;border-radius:18px}.modal-head h2{font-size:24px}.detail-drive-links{gap:7px}.detail-drive-link{font-size:9px;padding:11px 13px}.tile-meta{padding:0 10px 2px}}@media(prefers-reduced-motion:reduce){.splash-screen *,.upload-progress-track span{animation:none!important}}
 </style>
+<style>.tile-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}.detail-cta{flex:none;border:1px solid #8df7e577;background:#8df7e51a;color:#c7ff70;border-radius:999px;padding:7px 10px;font-size:8px;font-weight:950;letter-spacing:.08em}.tile:focus-visible{outline:2px solid #8df7e5;outline-offset:4px}.tile{cursor:pointer}</style>
 </head>
 <body>
 <header><a class="brand" href="#"><span class="brand-icon" aria-hidden="true">⬇</span><span>DRIVER DOWNLOAD</span></a><label class="search"><span aria-hidden="true">🔍</span><input id="search" type="search" placeholder="Cari file..." autocomplete="off"></label></header>
@@ -301,6 +302,37 @@ footer{background:#07111c;border-color:#9cecff25}
 </div>
 <div class="viewer" id="viewer"><button id="closeViewer">Tutup ✕</button><img id="viewerImage" alt="Preview gambar diperbesar"></div>
 <footer><span>DRIVER DOWNLOAD / MINECRAFT PATCH</span><span>PERSONAL FILE HUB · 2026</span></footer>
+<script>
+/* Fallback click path: the built-in Minecraft detail remains reachable even if Firebase's module cannot load. */
+(function(){
+ const catalog=document.getElementById("catalog");
+ if(!catalog)return;
+ const drive="https://drive.google.com/file/d/1FkyTTyPg881rIC90db9f-4jxf2dVyTTR/view?usp=drivesdk";
+ function showMinecraft(){
+  const detail=document.getElementById("detail");
+  if(!detail)return;
+  detail.classList.add("active");
+  detail.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+  set("detailKicker","GAME ANDROID / FILE DETAIL");
+  set("detailName","Minecraft Patch");
+  set("detailDescription","File Minecraft Patch untuk Android. Buka sumber file melalui Google Drive. Tidak ada pemasangan otomatis.");
+  const icon=document.getElementById("detailIconLink");if(icon)icon.href=drive;
+  const links=document.getElementById("detailDriveLinks");
+  if(links&&!links.children.length){const a=document.createElement("a");a.className="detail-drive-link primary";a.href=drive;a.target="_blank";a.rel="noopener noreferrer";a.textContent="BUKA FILE DI GOOGLE DRIVE ↗";links.append(a);}
+  const back=document.getElementById("back");if(back&&!back.dataset.fallbackBound){back.dataset.fallbackBound="1";back.addEventListener("click",function(){detail.classList.remove("active");detail.setAttribute("aria-hidden","true");document.body.style.overflow="";});}
+ }
+ catalog.addEventListener("click",function(e){
+  const tile=e.target.closest(".tile");
+  if(!tile)return;
+  if(tile.id==="minecraftTile"||/minecraft patch/i.test(tile.textContent))showMinecraft();
+ });
+ catalog.addEventListener("keydown",function(e){
+  if((e.key==="Enter"||e.key===" ")&&e.target.closest(".tile")&&(e.target.closest(".tile").id==="minecraftTile"||/minecraft patch/i.test(e.target.closest(".tile").textContent))){e.preventDefault();showMinecraft();}
+ });
+})();
+</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getFirestore, collection, query, orderBy, onSnapshot, addDoc, serverTimestamp, getDocs } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -336,7 +368,7 @@ function renderCatalog(){
     const artInfo=driveInfo(g.imageDriveUrl);const iconInfo=driveInfo(g.iconDriveUrl);
     const artSrc=artInfo?artInfo.preview:DEFAULT_ART;
     const iconMarkup=iconInfo?'<img src="'+escapeHtml(iconInfo.preview)+'" alt="Ikon '+escapeHtml(g.name)+'" onerror="this.style.display=\'none\';this.parentElement.textContent=\''+escapeHtml(g.name.slice(0,1).toUpperCase())+'\'">':escapeHtml(g.name.slice(0,1).toUpperCase());
-    card.innerHTML='<div class="tile-art app-art"><img class="tile-background" src="'+escapeHtml(artSrc)+'" alt="Gambar '+escapeHtml(g.name)+'" onerror="this.src=\''+DEFAULT_ART+'\'"><span class="app-icon app-icon-fallback">'+iconMarkup+'</span><span class="tag">'+escapeHtml(g.category.toUpperCase())+'</span></div><div class="tile-info"><div><strong>'+escapeHtml(g.name)+'</strong><small>File tersimpan di Google Drive</small></div><span class="open-arrow">DETAIL ↗</span></div><div class="tile-meta">GOOGLE DRIVE · ANDROID / GAME</div>';
+    card.innerHTML='<div class="tile-art app-art"><img class="tile-background" src="'+escapeHtml(artSrc)+'" alt="Gambar '+escapeHtml(g.name)+'" onerror="this.src=\''+DEFAULT_ART+'\'"><span class="app-icon app-icon-fallback">'+iconMarkup+'</span><span class="tag">'+escapeHtml(g.category.toUpperCase())+'</span></div><div class="tile-info"><div><strong>'+escapeHtml(g.name)+'</strong><small>File tersimpan di Google Drive</small></div><span class="open-arrow">DETAIL ↗</span></div><div class="tile-meta">GOOGLE DRIVE · ANDROID / GAME <span class="detail-cta">LIHAT DETAIL ↗</span></div>';
     card.addEventListener("click",()=>openDetail(g));card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openDetail(g);}});
     const icon=card.querySelector(".app-icon");icon.addEventListener("click",e=>{e.stopPropagation();openDrive(g.apkDriveUrl);});
     const cover=card.querySelector(".tile-background");cover.addEventListener("click",e=>{if(artInfo){e.stopPropagation();openDrive(g.imageDriveUrl);}});
