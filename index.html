@@ -285,7 +285,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeViewer();close
 
 <script type="module">
 /* Firebase Firestore setup: fill these values from Firebase Web App config. */
-const reviewFirebaseConfig={apiKey:"ISI_API_KEY",authDomain:"ISI_PROJECT_ID.firebaseapp.com",projectId:"ISI_PROJECT_ID",appId:"ISI_APP_ID"};
+const reviewFirebaseConfig={apiKey:"AIzaSyCQ_u2w88Umtxzzo3WYxUgQz2-Nh0a5LqI",authDomain:"drive-download-da678.firebaseapp.com",projectId:"drive-download-da678",storageBucket:"drive-download-da678.firebasestorage.app",messagingSenderId:"463643669733",appId:"1:463643669733:web:58e130d1cc01d3723a900c",measurementId:"G-JB57GWDJ12"};
 const $=id=>document.getElementById(id), form=$("appReviewForm"),status=$("appReviewStatus"),list=$("reviewItems"),send=$("appReviewSend"),stars=[...document.querySelectorAll("#reviewStarPick button")];
 let chosen=0,dbApi=null,db=null;
 stars.forEach(b=>b.addEventListener("click",()=>{chosen=Number(b.dataset.star);stars.forEach(x=>x.classList.toggle("active",Number(x.dataset.star)<=chosen))}));
