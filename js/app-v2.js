@@ -161,15 +161,24 @@ function createDefaultCard() {
   if (!originalMinecraftTile) return null;
   const card = originalMinecraftTile.cloneNode(true);
   card.removeAttribute("id");
-  card.addEventListener("click", () => openDetail(DEFAULT_GAME));
-  card.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      openDetail(DEFAULT_GAME);
-    }
-  });
+  card.dataset.gameId = DEFAULT_GAME.id;
+  card.dataset.localGame = "true";
   const hint = card.querySelector(".tile-info small");
-  if (hint) hint.textContent = "File Android · Tekan untuk detail";
+  if (hint) hint.textContent = "Patch Minecraft Android · Sumber file dan info rilis tersedia di halaman detail.";
+  let meta = card.querySelector(".tile-meta");
+  if (!meta) {
+    meta = document.createElement("div");
+    meta.className = "tile-meta";
+    card.append(meta);
+  }
+  meta.replaceChildren();
+  const version = document.createElement("span");
+  version.className = "tile-version";
+  version.textContent = "RILIS AWAL · VERSI BELUM DICANTUMKAN";
+  const open = document.createElement("span");
+  open.className = "tile-open";
+  open.textContent = "BUKA DETAIL ↗";
+  meta.append(version, open);
   return card;
 }
 
@@ -181,6 +190,7 @@ function createCatalogCard(game) {
   card.tabIndex = 0;
   card.setAttribute("role", "button");
   card.setAttribute("aria-label", "Detail " + game.name);
+  card.dataset.gameId = game.id;
 
   const art = document.createElement("div");
   art.className = "tile-art app-art";
@@ -218,7 +228,7 @@ function createCatalogCard(game) {
   const name = document.createElement("strong");
   name.textContent = game.name || "Aplikasi tanpa nama";
   const subtitle = document.createElement("small");
-  subtitle.textContent = game.currentVersion ? "VERSI " + game.currentVersion : "File tersimpan di Google Drive";
+  subtitle.textContent = String(game.description || "Informasi dan sumber file tersedia di halaman detail.").trim();
   copy.append(name, subtitle);
   const arrow = document.createElement("span");
   arrow.className = "open-arrow";
@@ -227,20 +237,15 @@ function createCatalogCard(game) {
 
   const meta = document.createElement("div");
   meta.className = "tile-meta";
-  meta.textContent = "GOOGLE DRIVE · FILE / APLIKASI";
+  const versionBadge = document.createElement("span");
+  versionBadge.className = "tile-version";
+  versionBadge.textContent = game.currentVersion ? "VERSI " + game.currentVersion : "RILIS AWAL · VERSI BELUM DICANTUMKAN";
   const detailCta = document.createElement("span");
-  detailCta.className = "detail-cta";
-  detailCta.textContent = "LIHAT DETAIL ↗";
-  meta.append(detailCta);
+  detailCta.className = "tile-open";
+  detailCta.textContent = "BUKA DETAIL ↗";
+  meta.append(versionBadge, detailCta);
 
   card.append(art, info, meta);
-  card.addEventListener("click", () => openDetail(game));
-  card.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      openDetail(game);
-    }
-  });
   return card;
 }
 
@@ -268,6 +273,35 @@ function renderCatalog() {
   shown.forEach((game) => {
     const card = createCatalogCard(game);
     if (card) root.append(card);
+  });
+}
+
+
+const catalogRoot = $("catalog");
+if (catalogRoot) {
+  const staticMinecraft = $("minecraftTile");
+  if (staticMinecraft) {
+    staticMinecraft.dataset.gameId = DEFAULT_GAME.id;
+    staticMinecraft.dataset.localGame = "true";
+  }
+  catalogRoot.addEventListener("click", (event) => {
+    if (event.target.closest("a,button,input,textarea,select")) return;
+    const card = event.target.closest(".tile[data-game-id]");
+    if (!card || !catalogRoot.contains(card)) return;
+    const game = card.dataset.localGame === "true"
+      ? DEFAULT_GAME
+      : games.find((item) => item.id === card.dataset.gameId);
+    if (game) openDetail(game);
+  });
+  catalogRoot.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const card = event.target.closest(".tile[data-game-id]");
+    if (!card || !catalogRoot.contains(card)) return;
+    event.preventDefault();
+    const game = card.dataset.localGame === "true"
+      ? DEFAULT_GAME
+      : games.find((item) => item.id === card.dataset.gameId);
+    if (game) openDetail(game);
   });
 }
 
@@ -364,6 +398,11 @@ function openDetail(game) {
   $("detailKicker").textContent = String(game.category || "FILE").toUpperCase() + " / FILE DETAIL";
   $("detailName").textContent = game.name || "Tanpa nama";
   $("detailDescription").textContent = game.description || "Buka sumber file melalui Google Drive. File tidak dipasang otomatis.";
+  $("releaseInfo").textContent = game.currentVersion
+    ? "VERSI AKTIF · " + game.currentVersion
+    : "RILIS AWAL · NOMOR VERSI BELUM DICANTUMKAN";
+  const releaseIntro = $("releaseHistory");
+  if (releaseIntro && game.latestNotes) releaseIntro.textContent = "CATATAN RILIS TERBARU · " + game.latestNotes;
 
   const mainFile = driveInfo(game.apkDriveUrl);
   $("detailIconLink").href = mainFile?.url || "#";

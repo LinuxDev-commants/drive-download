@@ -236,7 +236,7 @@ footer{background:#07111c;border-color:#9cecff25}
 <section class="grid" id="catalog">
 <div class="tile" data-name="minecraft patch" id="minecraftTile" role="button" tabindex="0" aria-label="Detail Minecraft Patch">
 <div class="tile-art app-art"><img class="tile-background" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20540%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2352c8ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d7f7ff%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22960%22%20height%3D%22540%22%20fill%3D%22url(%23s)%22%2F%3E%3Ccircle%20cx%3D%22760%22%20cy%3D%22105%22%20r%3D%2255%22%20fill%3D%22%23fff2a8%22%2F%3E%3Cpath%20d%3D%22M0%20300h960v240H0z%22%20fill%3D%22%2369b84d%22%2F%3E%3Cpath%20d%3D%22M0%20360h960v180H0z%22%20fill%3D%22%23398b3f%22%2F%3E%3Cpath%20d%3D%22M0%20260h180v80H0zm180-50h160v130H180zm510%2010h270v110H690z%22%20fill%3D%22%235b9e4a%22%2F%3E%3Cpath%20d%3D%22M80%20300h70v-90h-70zm30-130h110v120H110z%22%20fill%3D%22%232f7845%22%2F%3E%3Cpath%20d%3D%22M120%20120h95v80h-95z%22%20fill%3D%22%233e9d52%22%2F%3E%3Cpath%20d%3D%22M430%20260h110v110H430z%22%20fill%3D%22%238d6545%22%2F%3E%3Cpath%20d%3D%22M410%20230h150v40H410z%22%20fill%3D%22%23a8794c%22%2F%3E%3Cpath%20d%3D%22M430%20370h110v170H430z%22%20fill%3D%22%236e4934%22%2F%3E%3Cpath%20d%3D%22M600%20330h100v100H600z%22%20fill%3D%22%238a6548%22%2F%3E%3Cpath%20d%3D%22M600%20300h100v35H600z%22%20fill%3D%22%23a77a50%22%2F%3E%3Cpath%20d%3D%22M720%20390h240v150H720z%22%20fill%3D%22%23286d39%22%2F%3E%3Cpath%20d%3D%22M760%20350h160v50H760z%22%20fill%3D%22%234c9d45%22%2F%3E%3Cpath%20d%3D%22M250%20400h70v70h-70zm-30%2070h130v70H220z%22%20fill%3D%22%23b4d96c%22%2F%3E%3Cpath%20d%3D%22M0%20500h960v40H0z%22%20fill%3D%22%23245b35%22%2F%3E%3C%2Fsvg%3E" alt="Ilustrasi dunia blok Minecraft"><span class="app-icon" aria-hidden="true">M</span><span class="tag">APLIKASI ANDROID</span></div>
-<div class="tile-info"><div><strong>Minecraft Patch</strong><small>File Android · Tekan untuk detail</small></div></div>
+<div class="tile-info"><div><strong>Minecraft Patch</strong><small>Patch Minecraft Android · Buka detail untuk sumber file dan informasi rilis.</small></div></div><div class="tile-meta"><span class="tile-version">RILIS AWAL · VERSI BELUM DICANTUMKAN</span><span class="tile-open">BUKA DETAIL ↗</span></div>
 
 </div>
 <div class="empty" id="noResults" hidden>File tidak ditemukan.</div>
@@ -299,13 +299,13 @@ footer{background:#07111c;border-color:#9cecff25}
   <div class="splash-loading"><span></span></div><small>MENYIAPKAN KOLEKSI</small>
   <button id="skipSplash" type="button">LEWATI</button>
 </div>
-<div class="modal-backdrop" id="addGameModal" aria-hidden="true">
-  <section class="add-game-modal" role="dialog" aria-modal="true" aria-labelledby="wizardTitle">
+<div class="modal-backdrop upload-page" id="addGameModal" aria-hidden="true">
+  <section class="add-game-modal upload-shell" role="dialog" aria-modal="true" aria-labelledby="wizardTitle">
     <div class="modal-head">
-      <div><p class="eyebrow">CATALOG MANAGER · MULTI-STEP</p><h2 id="wizardTitle">Buat aplikasi atau file</h2></div>
+      <div><p class="eyebrow">DRIVER STUDIO / PUBLISH CENTER</p><h2 id="wizardTitle">Buat aplikasi atau file</h2></div>
       <button type="button" class="modal-close" id="closeAddGame" aria-label="Tutup">×</button>
     </div>
-    <p class="modal-hint" id="wizardIntro">Isi informasi, tambahkan versi dan link, lalu tinjau sebelum diterbitkan.</p>
+    <div class="upload-welcome"><div><p class="modal-hint" id="wizardIntro">Bangun halaman aplikasi yang rapi. Isi detail, tentukan rilis, lalu periksa hasilnya sebelum tayang.</p><div class="upload-benefits"><span>✦ PRATINJAU LANGSUNG</span><span>↗ RIWAYAT VERSI</span><span>◈ PUBLIKASI TERKONFIRMASI</span></div></div><div class="upload-side-note"><b>01—03</b><small>WORKFLOW PUBLISH</small></div></div>
     <div class="wizard-progress">
       <div class="wizard-step-indicator" data-step="1">01 · INFO</div>
       <div class="wizard-step-indicator" data-step="2">02 · VERSI</div>
@@ -313,7 +313,7 @@ footer{background:#07111c;border-color:#9cecff25}
     </div>
     <form id="addGameForm" novalidate>
       <section class="wizard-panel" data-panel="1">
-        <h3 id="wizardPanel1Title">Informasi aplikasi</h3>
+        <div class="panel-heading"><span class="panel-index">01</span><div><h3 id="wizardPanel1Title">Informasi aplikasi</h3><p>Mulai dari identitas dan tampilan yang akan dilihat pengunjung.</p></div></div>
         <div class="wizard-fields">
           <div class="wizard-field full">
             <label for="wizardName">Nama aplikasi / file</label>
@@ -341,7 +341,7 @@ footer{background:#07111c;border-color:#9cecff25}
         </div>
       </section>
       <section class="wizard-panel" data-panel="2" hidden>
-        <h3 id="wizardPanel2Title">Versi dan file awal</h3>
+        <div class="panel-heading"><span class="panel-index">02</span><div><h3 id="wizardPanel2Title">Versi dan file awal</h3><p>Tentukan versi pertama dan sumber file yang akan dibuka pengunjung.</p></div></div>
         <div class="wizard-fields">
           <div class="wizard-field">
             <label for="wizardVersion">Nomor versi</label>
@@ -359,7 +359,7 @@ footer{background:#07111c;border-color:#9cecff25}
         </div>
       </section>
       <section class="wizard-panel" data-panel="3" hidden>
-        <h3>Pratinjau sebelum diterbitkan</h3>
+        <div class="panel-heading"><span class="panel-index">03</span><div><h3>Periksa sebelum tayang</h3><p>Pastikan nama, deskripsi, versi, dan link sudah tepat.</p></div></div>
         <div class="wizard-preview">
           <div class="wizard-preview-category" id="wizardPreviewCategory">KATEGORI</div>
           <p class="wizard-preview-name" id="wizardPreviewName">Nama aplikasi</p>
@@ -367,10 +367,10 @@ footer{background:#07111c;border-color:#9cecff25}
           <div class="wizard-preview-row"><small>FILE UTAMA</small><span id="wizardPreviewFile">Link file belum diisi</span></div>
           <div class="wizard-preview-row"><small>CATATAN PEMBARUAN</small><span id="wizardPreviewNotes">Belum ada catatan pembaruan.</span></div>
         </div>
-        <p class="wizard-help">Setelah tombol terbitkan ditekan, data tidak muncul ke publik sebelum Firebase mengonfirmasi penyimpanannya.</p>
+        <div class="publish-assurance"><b>TERBITKAN DENGAN AMAN</b><p>Item baru hanya tampil setelah server Firebase mengonfirmasi penyimpanan. Jika gagal, data formulir tetap tersedia untuk diperbaiki.</p></div>
       </section>
       <div class="wizard-actions">
-        <button type="button" id="wizardCancel">TUTUP</button>
+        <button type="button" id="wizardCancel">SIMPAN NANTI / TUTUP</button>
         <button type="button" id="wizardPrev" hidden>← SEBELUMNYA</button>
         <button type="button" id="wizardNext">LANJUT →</button>
         <button type="button" id="wizardPublish" hidden>TERBITKAN KE PUBLIK</button>
