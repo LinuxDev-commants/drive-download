@@ -100,9 +100,9 @@ footer{border-color:#9cecff33}
 
 /* Offline-safe artwork: embedded illustrations do not depend on remote image hosts */
 .tile-art.app-art{position:relative;isolation:isolate}
-.tile-art.app-art .tile-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:-1}
-.tile-art.app-art:after{z-index:0}
-.tile-art.app-art .app-icon{position:relative;z-index:1}
+.tile-art.app-art .tile-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0;pointer-events:auto}
+.tile-art.app-art:after{z-index:1;pointer-events:none}
+.tile-art.app-art .app-icon{position:relative;z-index:2}
 
 /* Prevent accidental blue selection/tap highlight; keep search editable */
 html,body,body *{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -291,7 +291,7 @@ footer{background:#07111c;border-color:#9cecff25}
       <div class="link-check" id="apkLinkCheck">Menunggu link Google Drive…</div>
       <label for="gameIconUrl">Link ikon aplikasi (opsional)</label><input id="gameIconUrl" type="url" placeholder="Link gambar ikon di Google Drive">
       <div class="link-check" id="iconLinkCheck">Opsional — harus berupa link Google Drive.</div>
-      <label for="gameImageUrl">Link gambar / screenshot game (opsional)</label><input id="gameImageUrl" type="url" placeholder="Link gambar di Google Drive">
+      <label for="gameImageUrl">Link gambar / screenshot game (bisa banyak)</label><textarea id="gameImageUrl" rows="3" placeholder="Tempel link Google Drive gambar. Satu link per baris."></textarea><div class="link-check">Bisa masukkan beberapa link, satu link setiap baris.</div>
       <div class="link-check" id="imageLinkCheck">Opsional — harus berupa link Google Drive.</div>
       <button class="save-game-button" id="saveGameButton" type="submit"><span class="save-button-text">SIMPAN KE FIREBASE</span><span class="save-spinner"></span></button>
       <div class="save-status" id="saveGameStatus" role="status" aria-live="polite"></div>
@@ -352,10 +352,11 @@ function driveInfo(value){
     const parts=u.pathname.split("/");
     let id=u.searchParams.get("id");if(!id){const dIndex=parts.indexOf("d"),folderIndex=parts.indexOf("folders");if(dIndex>=0)id=parts[dIndex+1];else if(folderIndex>=0)id=parts[folderIndex+1];}
     if(!id||id.length<10)return null;
-    return {id:id,url:u.href,preview:"https://drive.google.com/uc?export=view&id="+encodeURIComponent(id)};
+    return {id:id,url:u.href,preview:"https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz=w1200"};
   }catch(e){return null}
 }
 function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function getDriveInfos(value){return String(value||"").split(/[\n,]+/).map(x=>driveInfo(x.trim())).filter(Boolean);}
 function openDrive(url){const info=driveInfo(url);if(!info)return;window.open(info.url,"_blank","noopener,noreferrer");}
 function renderCatalog(){
   const root=$("catalog");root.replaceChildren();
@@ -365,12 +366,12 @@ function renderCatalog(){
   if(!shown.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Game tidak ditemukan. Coba kata kunci lain.";root.append(empty);return;}
   shown.forEach(g=>{
     const card=document.createElement("article");card.className="tile";card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label","Detail "+g.name);
-    const artInfo=driveInfo(g.imageDriveUrl);const iconInfo=driveInfo(g.iconDriveUrl);
+    const artInfos=getDriveInfos(g.imageDriveUrl);const artInfo=artInfos[0]||null;const iconInfo=driveInfo(g.iconDriveUrl);
     const artSrc=artInfo?artInfo.preview:DEFAULT_ART;
     const iconMarkup=iconInfo?'<img src="'+escapeHtml(iconInfo.preview)+'" alt="Ikon '+escapeHtml(g.name)+'" onerror="this.style.display=\'none\';this.parentElement.textContent=\''+escapeHtml(g.name.slice(0,1).toUpperCase())+'\'">':escapeHtml(g.name.slice(0,1).toUpperCase());
     card.innerHTML='<div class="tile-art app-art"><img class="tile-background" src="'+escapeHtml(artSrc)+'" alt="Gambar '+escapeHtml(g.name)+'" onerror="this.src=\''+DEFAULT_ART+'\'"><span class="app-icon app-icon-fallback">'+iconMarkup+'</span><span class="tag">'+escapeHtml(g.category.toUpperCase())+'</span></div><div class="tile-info"><div><strong>'+escapeHtml(g.name)+'</strong><small>File tersimpan di Google Drive</small></div><span class="open-arrow">DETAIL ↗</span></div><div class="tile-meta">GOOGLE DRIVE · ANDROID / GAME <span class="detail-cta">LIHAT DETAIL ↗</span></div>';
     card.addEventListener("click",()=>openDetail(g));card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openDetail(g);}});
-    const icon=card.querySelector(".app-icon");icon.addEventListener("click",e=>{e.stopPropagation();openDrive(g.apkDriveUrl);});
+    const icon=card.querySelector(".app-icon");icon.setAttribute("aria-label","Buka detail "+g.name);icon.style.cursor="pointer";
     const cover=card.querySelector(".tile-background");cover.addEventListener("click",e=>{if(artInfo){e.stopPropagation();openDrive(g.imageDriveUrl);}});
     root.append(card);
   });
@@ -391,7 +392,7 @@ function openDetail(g){
   if(driveInfo(g.iconDriveUrl)){const ico=document.createElement("a");ico.className="detail-drive-link";ico.href=driveInfo(g.iconDriveUrl).url;ico.target="_blank";ico.rel="noopener noreferrer";ico.textContent="BUKA IKON DI DRIVE ↗";links.append(ico);}
   $("status").textContent="File dibuka melalui Google Drive; tidak ada instalasi otomatis.";
   const previews=$("detailPreviews");previews.replaceChildren();
-  if(driveInfo(g.imageDriveUrl)){const p=document.createElement("a");p.className="preview";p.href=driveInfo(g.imageDriveUrl).url;p.target="_blank";p.rel="noopener noreferrer";p.innerHTML='<img src="'+escapeHtml(driveInfo(g.imageDriveUrl).preview)+'" alt="Preview '+escapeHtml(g.name)+'"><span>GAME IMAGE / OPEN DRIVE</span>';previews.append(p);}
+  const imageInfos=getDriveInfos(g.imageDriveUrl);if(imageInfos.length){imageInfos.forEach((info,index)=>{const p=document.createElement("a");p.className="preview";p.href=info.url;p.target="_blank";p.rel="noopener noreferrer";p.innerHTML='<img loading="lazy" src="'+escapeHtml(info.preview)+'" alt="Preview '+escapeHtml(g.name)+' '+(index+1)+'"><span>GAMBAR '+(index+1)+' / BUKA DRIVE</span>';previews.append(p);});}
   else{const p=document.createElement("div");p.className="preview";p.innerHTML='<img src="'+DEFAULT_ART+'" alt="Ilustrasi game"><span>GAME / APP PREVIEW</span>';previews.append(p);}
   $("appReviews").hidden=false;
 }
@@ -407,7 +408,7 @@ window.setTimeout(()=> $("splashScreen").classList.add("done"),2100);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeAdd();closeDetail();}});
 function checkDriveInput(inputId,checkId,required){
   const input=$(inputId),check=$(checkId);
-  const run=()=>{const value=input.value.trim();if(!value){check.textContent=required?"Link Google Drive wajib diisi.":"Opsional — harus berupa link Google Drive.";check.className="link-check";return !required;}const ok=!!driveInfo(value);check.textContent=ok?"✓ Format link Google Drive dikenali.":"✕ Link bukan format Google Drive yang dikenali.";check.className="link-check "+(ok?"valid":"invalid");return ok;};
+  const run=()=>{const value=input.value.trim();if(!value){check.textContent=required?"Link Google Drive wajib diisi.":"Opsional — bisa dikosongkan.";check.className="link-check";return !required;}const values=inputId==="gameImageUrl"?value.split(/[\n,]+/).map(x=>x.trim()).filter(Boolean):[value];const ok=values.every(x=>!!driveInfo(x));check.textContent=ok?"✓ "+values.length+" link Google Drive dikenali.":"✕ Ada link yang bukan Google Drive.";check.className="link-check "+(ok?"valid":"invalid");return ok;};
   input.addEventListener("input",run);input.addEventListener("blur",run);return run;
 }
 const validateApk=checkDriveInput("gameApkUrl","apkLinkCheck",true);
@@ -423,11 +424,12 @@ $("addGameForm").addEventListener("submit",async e=>{
   btn.disabled=true;btn.classList.add("busy");$("saveGameButton").querySelector(".save-button-text").textContent="MENGIRIM…";
   status.textContent="Memvalidasi tautan dan menyiapkan data…";status.className="save-status";progress.hidden=false;$("uploadProgressText").textContent="MENGIRIM DATA KE FIREBASE…";
   try{
-    const data={name,category:$("gameCategory").value,description:$("gameDescription").value.trim(),apkDriveUrl:driveInfo(apk).url,iconDriveUrl:icon?driveInfo(icon).url:"",imageDriveUrl:image?driveInfo(image).url:"",createdAt:serverTimestamp()};
-    await withTimeout(addDoc(collection(db,"game_catalog"),data),20000);
-    status.textContent="✓ Data berhasil disimpan. Memperbarui katalog…";
+    const imageLinks=image.split(/[\n,]+/).map(x=>x.trim()).filter(Boolean);const data={name,category:$("gameCategory").value,description:$("gameDescription").value.trim(),apkDriveUrl:driveInfo(apk).url,iconDriveUrl:icon?driveInfo(icon).url:"",imageDriveUrl:imageLinks.map(x=>driveInfo(x)?.url).filter(Boolean).join("\n"),createdAt:serverTimestamp()};
+    status.textContent="Sedang dikirim di latar belakang. Kamu bisa lanjut memakai website.";
+    $("addGameModal").classList.remove("active");$("addGameModal").setAttribute("aria-hidden","true");
     $("addGameForm").reset();validateApk();validateIcon();validateImage();
-    window.setTimeout(()=>{$("addGameModal").classList.remove("active");$("addGameModal").setAttribute("aria-hidden","true");},650);
+    await withTimeout(addDoc(collection(db,"game_catalog"),data),20000);
+    status.textContent="✓ Game berhasil dikirim dan masuk katalog.";
   }catch(err){
     console.error("Save game error:",err);
     status.textContent=err.message&&err.message.includes("WAKTU HABIS")?err.message:(err.code==="permission-denied"?"DITOLAK FIRESTORE RULES — aturan game_catalog belum diizinkan.": "Gagal menyimpan. Periksa internet, Firebase, dan Firestore Rules.");
