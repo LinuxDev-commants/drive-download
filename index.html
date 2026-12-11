@@ -418,6 +418,7 @@ footer{background:#07111c;border-color:#9cecff25}
  if(!catalog)return;
  const drive="https://drive.google.com/file/d/1FkyTTyPg881rIC90db9f-4jxf2dVyTTR/view?usp=drivesdk";
  function showMinecraft(){
+  if(window.__DRIVER_CATALOG_READY__)return;
   const detail=document.getElementById("detail");
   if(!detail)return;
   detail.classList.add("active");
@@ -433,11 +434,13 @@ footer{background:#07111c;border-color:#9cecff25}
   const back=document.getElementById("back");if(back&&!back.dataset.fallbackBound){back.dataset.fallbackBound="1";back.addEventListener("click",function(){detail.classList.remove("active");detail.setAttribute("aria-hidden","true");document.body.style.overflow="";});}
  }
  catalog.addEventListener("click",function(e){
+  if(window.__DRIVER_CATALOG_READY__)return;
   const tile=e.target.closest(".tile");
   if(!tile)return;
   if(tile.id==="minecraftTile"||/minecraft patch/i.test(tile.textContent))showMinecraft();
  });
  catalog.addEventListener("keydown",function(e){
+  if(window.__DRIVER_CATALOG_READY__)return;
   if((e.key==="Enter"||e.key===" ")&&e.target.closest(".tile")&&(e.target.closest(".tile").id==="minecraftTile"||/minecraft patch/i.test(e.target.closest(".tile").textContent))){e.preventDefault();showMinecraft();}
  });
 })();
